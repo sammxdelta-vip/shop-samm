@@ -21,9 +21,15 @@
         background:linear-gradient(90deg,#ff0066,#ff6600,#00ccff);
         -webkit-background-clip:text; -webkit-text-fill-color:transparent;
         letter-spacing:2px; text-transform:uppercase; }
-    header a { color:#ff0066; text-decoration:none; font-size:14px;
-        border:1px solid #ff0066; padding:6px 15px; border-radius:20px; transition:.3s; }
-    header a:hover { background:#ff0066; color:#fff; }
+    
+    .header-actions { display:flex; align-items:center; gap:15px; }
+    .user-info { display:flex; align-items:center; gap:10px; }
+    .user-info span { font-size:14px; font-weight:bold; color:#00ccff; }
+    .btn-auth { color:#ff0066; text-decoration:none; font-size:14px;
+        border:1px solid #ff0066; padding:6px 15px; border-radius:20px; transition:.3s; cursor:pointer; background:transparent; }
+    .btn-auth:hover { background:#ff0066; color:#fff; }
+    .btn-mail { color:#00ccff; border-color:#00ccff; }
+    .btn-mail:hover { background:#00ccff; color:#000; }
 
     main { max-width:1200px; margin:0 auto; padding:30px 20px; }
     .hero { text-align:center; padding:40px 20px; }
@@ -41,7 +47,10 @@
     .product-card { background:rgba(20,20,30,.95); border:1px solid #333; border-radius:15px;
         overflow:hidden; transition:.3s; display:flex; flex-direction:column; }
     .product-card:hover { border-color:#ff0066; transform:translateY(-4px); box-shadow:0 10px 40px rgba(255,0,102,.3); }
-    .product-card .cover { width:100%; height:180px; object-fit:cover; background:#111; }
+    
+    /* Đã sửa thành object-fit: contain để không bị cắt ảnh */
+    .product-card .cover { width:100%; height:200px; object-fit:contain; background:#111; padding:10px; cursor:pointer; }
+    
     .product-card .body { padding:15px; display:flex; flex-direction:column; flex:1; }
     .product-card h3 { font-size:16px; color:#fff; margin-bottom:8px;
         overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -49,20 +58,59 @@
         display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
     .product-card .btn-download { display:block; text-align:center; text-decoration:none;
         padding:11px; background:linear-gradient(90deg,#ff0066,#ff6600);
-        color:#fff; font-weight:700; font-size:14px; border-radius:8px; transition:.3s; }
+        color:#fff; font-weight:700; font-size:14px; border-radius:8px; transition:.3s; border:none; cursor:pointer; }
     .product-card .btn-download:hover { box-shadow:0 0 20px rgba(255,0,102,.6); }
 
     .empty { text-align:center; color:#555; padding:60px 20px; font-size:15px; }
     .loading { text-align:center; color:#888; padding:40px; }
 
-    @media(max-width:600px) { .hero h1 { font-size:26px; } }
+    /* MODAL (Bảng nổi) */
+    .modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+        background:rgba(0,0,0,0.85); z-index:1000; justify-content:center; align-items:center; padding:20px; }
+    .modal.show { display:flex; }
+    .modal-content { background:#151520; border:1px solid #ff0066; border-radius:15px; width:100%; max-width:500px;
+        padding:30px; position:relative; max-height:90vh; overflow-y:auto; }
+    .close-btn { position:absolute; top:15px; right:20px; color:#aaa; font-size:24px; cursor:pointer; background:none; border:none; }
+    .close-btn:hover { color:#fff; }
+    
+    .modal h2 { text-align:center; margin-bottom:20px; color:#fff; font-size:20px; }
+    .form-group { margin-bottom:15px; }
+    .form-group label { display:block; color:#aaa; margin-bottom:5px; font-size:13px; }
+    .form-group input { width:100%; padding:12px; background:#0a0a0a; border:1px solid #333;
+        border-radius:8px; color:#fff; outline:none; }
+    .form-group input:focus { border-color:#ff0066; }
+    .btn-submit { width:100%; padding:12px; background:linear-gradient(90deg,#ff0066,#ff6600);
+        color:#fff; border:none; border-radius:8px; font-weight:bold; cursor:pointer; margin-top:10px; }
+    .btn-submit:hover { box-shadow:0 0 20px rgba(255,0,102,.6); }
+    .switch-form { text-align:center; margin-top:15px; font-size:13px; color:#888; }
+    .switch-form a { color:#00ccff; cursor:pointer; text-decoration:none; }
+    
+    /* Lịch sử tải */
+    .history-item { display:flex; justify-content:space-between; align-items:center; 
+        background:#0a0a0a; border:1px solid #333; padding:15px; border-radius:10px; margin-bottom:10px; }
+    .history-item h4 { color:#fff; font-size:15px; margin-bottom:4px; }
+    .history-item small { color:#666; font-size:12px; }
+    .btn-redownload { background:transparent; border:1px solid #00ccff; color:#00ccff; 
+        padding:6px 12px; border-radius:6px; text-decoration:none; font-size:12px; font-weight:bold; }
+    .btn-redownload:hover { background:#00ccff; color:#000; }
+
+    /* Ảnh phóng to */
+    .image-modal { max-width:90vw; max-height:90vh; border-radius:10px; object-fit:contain; }
+
+    @media(max-width:600px) { 
+        .hero h1 { font-size:26px; } 
+        .header-actions { gap:8px; }
+        .btn-auth { padding:5px 10px; font-size:12px; }
+    }
 </style>
 </head>
 <body>
 
 <header>
     <span class="logo">⚡ SAMM X MODZ</span>
-    <a href="admin.html">🔧 Admin</a>
+    <div class="header-actions" id="headerActions">
+        <!-- Sẽ được điền bằng JS -->
+    </div>
 </header>
 
 <main>
@@ -79,11 +127,51 @@
     <div class="product-grid" id="productGrid"></div>
 </main>
 
+<!-- Modal Đăng Nhập / Đăng Ký -->
+<div class="modal" id="authModal">
+    <div class="modal-content">
+        <button class="close-btn" onclick="document.getElementById('authModal').classList.remove('show')">×</button>
+        <h2 id="authTitle">Đăng Nhập</h2>
+        <div class="form-group" id="usernameGroup" style="display:none;">
+            <label>Tên tài khoản (Username)</label>
+            <input type="text" id="authUsername" placeholder="VD: sammmodz">
+        </div>
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="authEmail" placeholder="email@example.com">
+        </div>
+        <div class="form-group">
+            <label>Mật khẩu</label>
+            <input type="password" id="authPassword" placeholder="********">
+        </div>
+        <button class="btn-submit" id="authSubmitBtn" onclick="handleAuth()">Đăng Nhập</button>
+        <div class="switch-form">
+            <span id="authSwitchText">Chưa có tài khoản?</span> <a onclick="toggleAuthMode()" id="authSwitchBtn">Đăng ký ngay</a>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Hòm Thư / Lịch Sử -->
+<div class="modal" id="mailModal">
+    <div class="modal-content">
+        <button class="close-btn" onclick="document.getElementById('mailModal').classList.remove('show')">×</button>
+        <h2>📬 Lịch Sử Tải FILE</h2>
+        <div id="historyList">
+            <!-- Lịch sử sẽ được render ở đây -->
+        </div>
+    </div>
+</div>
+
+<!-- Modal Xem Ảnh Lớn -->
+<div class="modal" id="imageModal" style="background:rgba(0,0,0,0.95);">
+    <button class="close-btn" style="top:20px; right:30px; font-size:35px;" onclick="document.getElementById('imageModal').classList.remove('show')">×</button>
+    <img class="image-modal" id="expandedImage" src="">
+</div>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getFirestore, collection, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getFirestore, collection, onSnapshot, query, orderBy, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-// CẤU HÌNH FIREBASE (GIỐNG HỆT ADMIN)
 const firebaseConfig = {
   apiKey: "AIzaSyCP_TyPJThn-JIEK7wIYoPhwlCDsBXVG3A",
   authDomain: "sammxmodz.firebaseapp.com",
@@ -101,10 +189,167 @@ const filesCol = collection(db, 'files');
 const grid = document.getElementById('productGrid');
 const loading = document.getElementById('loading');
 const searchInput = document.getElementById('searchInput');
+const headerActions = document.getElementById('headerActions');
 
 let allFiles = [];
 let keyword = '';
+let isRegisterMode = false;
+let currentUser = null;
 
+// Hàm lưu tài khoản vào LocalStorage (giả lập phiên đăng nhập)
+function loadSession() {
+    const userStr = localStorage.getItem('sammx_user');
+    if(userStr) {
+        currentUser = JSON.parse(userStr);
+        renderHeader();
+    } else {
+        renderHeader();
+    }
+}
+
+function renderHeader() {
+    if(currentUser) {
+        headerActions.innerHTML = `
+            <button class="btn-auth btn-mail" onclick="openMail()">📬 Hòm Thư</button>
+            <div class="user-info">
+                <span>Xin chào, ${currentUser.username}</span>
+                <button class="btn-auth" onclick="logout()">Đăng Xuất</button>
+            </div>
+        `;
+    } else {
+        headerActions.innerHTML = `
+            <button class="btn-auth" onclick="openAuth()">Đăng Nhập / Đăng Ký</button>
+        `;
+    }
+}
+
+window.logout = function() {
+    localStorage.removeItem('sammx_user');
+    currentUser = null;
+    renderHeader();
+    alert('Đã đăng xuất!');
+}
+
+// Xử lý Form Đăng nhập / Đăng ký
+window.openAuth = function() {
+    isRegisterMode = false;
+    updateAuthForm();
+    document.getElementById('authModal').classList.add('show');
+}
+
+window.toggleAuthMode = function() {
+    isRegisterMode = !isRegisterMode;
+    updateAuthForm();
+}
+
+function updateAuthForm() {
+    document.getElementById('authTitle').textContent = isRegisterMode ? "Tạo Tài Khoản" : "Đăng Nhập";
+    document.getElementById('authSubmitBtn').textContent = isRegisterMode ? "Đăng Ký" : "Đăng Nhập";
+    document.getElementById('usernameGroup').style.display = isRegisterMode ? 'block' : 'none';
+    document.getElementById('authSwitchText').textContent = isRegisterMode ? "Đã có tài khoản?" : "Chưa có tài khoản?";
+    document.getElementById('authSwitchBtn').textContent = isRegisterMode ? "Đăng nhập" : "Đăng ký ngay";
+}
+
+window.handleAuth = async function() {
+    const email = document.getElementById('authEmail').value.trim().toLowerCase();
+    const pwd = document.getElementById('authPassword').value;
+    const username = document.getElementById('authUsername').value.trim();
+
+    if(!email || !pwd) return alert('Vui lòng nhập đủ Email và Mật khẩu!');
+    
+    const docRef = doc(db, "users", email);
+    const docSnap = await getDoc(docRef);
+
+    if (isRegisterMode) {
+        if(!username) return alert('Vui lòng nhập Tên tài khoản!');
+        if (docSnap.exists()) {
+            return alert('Email này đã được đăng ký!');
+        }
+        // Lưu user mới vào Firestore (Lưu ý: Thực tế cần bảo mật hơn, đây là cách cơ bản)
+        await setDoc(docRef, { username: username, password: pwd, history: [] });
+        alert('Đăng ký thành công! Hãy đăng nhập.');
+        toggleAuthMode(); // Chuyển về form đăng nhập
+    } else {
+        if (!docSnap.exists() || docSnap.data().password !== pwd) {
+            return alert('Sai email hoặc mật khẩu!');
+        }
+        // Đăng nhập thành công
+        currentUser = { email: email, username: docSnap.data().username };
+        localStorage.setItem('sammx_user', JSON.stringify(currentUser));
+        document.getElementById('authModal').classList.remove('show');
+        renderHeader();
+        alert('Đăng nhập thành công!');
+    }
+}
+
+// Hòm thư / Lịch sử tải
+window.openMail = async function() {
+    document.getElementById('mailModal').classList.add('show');
+    const historyList = document.getElementById('historyList');
+    historyList.innerHTML = '⏳ Đang tải...';
+
+    const docRef = doc(db, "users", currentUser.email);
+    const docSnap = await getDoc(docRef);
+
+    if (docSnap.exists() && docSnap.data().history && docSnap.data().history.length > 0) {
+        const history = docSnap.data().history;
+        historyList.innerHTML = '';
+        // Đảo ngược để file mới nhất lên đầu
+        history.reverse().forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'history-item';
+            div.innerHTML = `
+                <div>
+                    <h4>${item.title}</h4>
+                    <small>Đã tải: ${item.date}</small>
+                </div>
+                <a href="${item.link}" target="_blank" class="btn-redownload">Tải lại</a>
+            `;
+            historyList.appendChild(div);
+        });
+    } else {
+        historyList.innerHTML = '<div class="empty">Bạn chưa tải file nào!</div>';
+    }
+}
+
+// Ghi nhận lịch sử khi bấm Tải Xuống
+window.downloadFile = async function(id) {
+    const file = allFiles.find(f => f.id === id);
+    if (!file) return;
+
+    // Mở link tải
+    window.open(file.link, '_blank');
+
+    // Nếu đã đăng nhập, lưu vào lịch sử
+    if (currentUser) {
+        const docRef = doc(db, "users", currentUser.email);
+        const docSnap = await getDoc(docRef);
+        if (docSnap.exists()) {
+            const userData = docSnap.data();
+            const history = userData.history || [];
+            
+            // Ghi nhận lịch sử
+            const newRecord = {
+                title: file.title,
+                link: file.link,
+                date: new Date().toLocaleString('vi-VN')
+            };
+            // Chỉ giữ lại 20 file gần nhất để không phình to dữ liệu
+            history.push(newRecord);
+            if(history.length > 20) history.shift();
+
+            await setDoc(docRef, { ...userData, history: history }, { merge: true });
+        }
+    }
+}
+
+// Xem ảnh lớn
+window.expandImage = function(src) {
+    document.getElementById('expandedImage').src = src;
+    document.getElementById('imageModal').classList.add('show');
+}
+
+// Khởi tạo trang
 function safeUrl(url) {
     try {
         const u = new URL(url, window.location.origin);
@@ -112,7 +357,6 @@ function safeUrl(url) {
     } catch { return ''; }
 }
 
-// Load Data Realtime
 onSnapshot(query(filesCol, orderBy('createdAt', 'desc')), (snap) => {
     allFiles = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     render();
@@ -135,12 +379,13 @@ function render() {
     filtered.forEach(f => {
         const card = document.createElement('div');
         card.className = 'product-card';
+        // Dùng thẻ img có onclick để xem ảnh lớn, và data-id cho nút tải
         card.innerHTML = `
-            <img class="cover" src="${f.image}" onerror="this.style.background='#222'">
+            <img class="cover" src="${f.image}" onerror="this.style.background='#222'" onclick="expandImage('${f.image}')" title="Bấm để xem ảnh đầy đủ">
             <div class="body">
                 <h3>${f.title}</h3>
                 <p>${f.desc || 'Không có mô tả'}</p>
-                <a class="btn-download" href="${safeUrl(f.link)}" target="_blank">📥 Tải Xuống</a>
+                <button class="btn-download" onclick="downloadFile('${f.id}')">📥 Tải Xuống</button>
             </div>
         `;
         grid.appendChild(card);
@@ -155,6 +400,9 @@ searchInput.addEventListener('input', () => {
         render();
     }, 250);
 });
+
+// Chạy khi tải trang
+loadSession();
 </script>
 </body>
 </html>
