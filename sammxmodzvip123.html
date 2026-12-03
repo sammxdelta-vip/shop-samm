@@ -18,11 +18,20 @@
 
     main { max-width:1000px; margin:0 auto; padding:30px 20px; }
     .panel { background:var(--card); border:1px solid rgba(255,255,255,.05); border-radius:16px; padding:30px; margin-bottom:25px; box-shadow:0 10px 30px rgba(0,0,0,.5); }
-    .panel h2 { font-family:'Orbitron',sans-serif; font-size:22px; margin-bottom:20px; color:var(--cyan); }
+    .panel h2 { font-family:'Orbitron',sans-serif; font-size:20px; margin-bottom:20px; color:var(--cyan); display:flex; align-items:center; gap:10px; }
+    
+    /* Tabs */
+    .admin-tabs { display:flex; gap:10px; margin-bottom:25px; }
+    .tab-btn { flex:1; padding:12px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); color:var(--muted); font-weight:800; border-radius:10px; cursor:pointer; transition:.3s; font-family:inherit; font-size:14px; }
+    .tab-btn.active { background:rgba(138,43,226,.2); border-color:var(--purple); color:#fff; box-shadow:0 0 15px rgba(138,43,226,.3); }
+    .tab-content { display:none; }
+    .tab-content.active { display:block; animation:fadeIn .3s; }
+    @keyframes fadeIn { from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:translateY(0)} }
+
     label { display:block; font-size:13px; color:var(--muted); margin-bottom:8px; margin-top:16px; font-weight:600; }
     input[type=text], input[type=url], input[type=password], textarea { width:100%; padding:14px 16px; background:rgba(0,0,0,.5); border:1px solid rgba(255,255,255,.1); border-radius:10px; color:#fff; font-size:14px; outline:none; transition:.3s; font-family:inherit; }
     input:focus, textarea:focus { border-color:var(--purple); box-shadow:0 0 15px rgba(138,43,226,.2); }
-    textarea { resize:vertical; min-height:80px; }
+    textarea { resize:vertical; min-height:100px; }
 
     .img-preview { margin-top:12px; width:100%; max-width:280px; height:160px; border-radius:12px; border:2px dashed rgba(255,255,255,.1); overflow:hidden; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,.3); color:var(--muted); font-size:13px; }
     .img-preview img { width:100%; height:100%; object-fit:contain; }
@@ -70,42 +79,82 @@
 </header>
 
 <main>
+    <!-- ĐĂNG NHẬP -->
     <div class="panel login-box" id="loginBox">
-        <h2>🔐 ĐĂNG NHẬP</h2>
+        <h2 style="justify-content:center;">🔐 ĐĂNG NHẬP</h2>
         <label>Mật khẩu quản trị</label>
         <input type="password" id="pwdInput" placeholder="Nhập mật khẩu...">
         <button class="btn btn-primary" id="loginBtn">Truy Cập</button>
     </div>
 
+    <!-- KHU VỰC ADMIN -->
     <div id="adminArea" style="display:none;">
-        <div class="panel">
-            <h2>📦 ĐĂNG FILE MỚI</h2>
-            <label>Tên Mod / File *</label>
-            <input type="text" id="fileTitle" placeholder="VD: Mod Menu GTA San...">
-            
-            <label>Link Tải (Drive, MediaFire...) *</label>
-            <input type="url" id="fileLink" placeholder="https://...">
-            
-            <label>Ảnh Bìa *</label>
-            <div class="file-input-row">
-                <label for="fileUpload">🖼 Chọn ảnh từ máy</label>
-                <input type="file" id="fileUpload" accept="image/*" style="display:none;">
-            </div>
-            <input type="url" id="fileImageUrl" placeholder="Hoặc dán link ảnh https://..." style="margin-top:10px;">
-            <div class="img-preview" id="imgPreview">Chưa có ảnh</div>
-            
-            <label>Mô Tả Ngắn</label>
-            <textarea id="fileDesc" placeholder="Mô tả công dụng của mod..."></textarea>
-            
-            <button class="btn btn-primary" id="addBtn">🚀 Đăng Lên Shop</button>
-            <button class="btn btn-primary" id="cancelEditBtn" style="display:none; background:#444;">✖ Hủy Sửa</button>
+        
+        <!-- Tabs điều hướng -->
+        <div class="admin-tabs">
+            <button class="tab-btn active" onclick="switchTab('filesTab', this)">📁 Quản Lý File</button>
+            <button class="tab-btn" onclick="switchTab('notifyTab', this)">🔔 Gửi Thông Báo</button>
         </div>
 
-        <div class="panel">
-            <h2>📁 KHO FILE (<span id="count">0</span>)</h2>
-            <div id="loading" style="text-align:center; color:var(--cyan); padding:20px;">Đang tải...</div>
-            <div class="file-list" id="fileList"></div>
+        <!-- TAB 1: QUẢN LÝ FILE -->
+        <div id="filesTab" class="tab-content active">
+            <div class="panel">
+                <h2>📦 ĐĂNG FILE MỚI</h2>
+                <label>Tên Mod / File *</label>
+                <input type="text" id="fileTitle" placeholder="VD: Mod Menu GTA San...">
+                
+                <label>Link Tải (Drive, MediaFire...) *</label>
+                <input type="url" id="fileLink" placeholder="https://...">
+                
+                <label>Ảnh Bìa *</label>
+                <div class="file-input-row">
+                    <label for="fileUpload">🖼 Chọn ảnh từ máy</label>
+                    <input type="file" id="fileUpload" accept="image/*" style="display:none;">
+                </div>
+                <input type="url" id="fileImageUrl" placeholder="Hoặc dán link ảnh https://..." style="margin-top:10px;">
+                <div class="img-preview" id="imgPreview">Chưa có ảnh</div>
+                
+                <label>Mô Tả Ngắn</label>
+                <textarea id="fileDesc" placeholder="Mô tả công dụng của mod..."></textarea>
+                
+                <button class="btn btn-primary" id="addBtn">🚀 Đăng Lên Shop</button>
+                <button class="btn btn-primary" id="cancelEditBtn" style="display:none; background:#444;">✖ Hủy Sửa</button>
+            </div>
+
+            <div class="panel">
+                <h2>📁 KHO FILE (<span id="count">0</span>)</h2>
+                <div id="loading" style="text-align:center; color:var(--cyan); padding:20px;">Đang tải...</div>
+                <div class="file-list" id="fileList"></div>
+            </div>
         </div>
+
+        <!-- TAB 2: GỬI THÔNG BÁO -->
+        <div id="notifyTab" class="tab-content">
+            <div class="panel">
+                <h2>🔔 GỬI THÔNG BÁO CHO USER</h2>
+                <p style="font-size:13px; color:var(--muted); margin-bottom:20px;">Thông báo sẽ xuất hiện trong mục "Hòm Thư" của khách hàng.</p>
+                
+                <label>Người nhận</label>
+                <select id="notifyTarget" style="width:100%; padding:14px 16px; background:rgba(0,0,0,.5); border:1px solid rgba(255,255,255,.1); border-radius:10px; color:#fff; font-size:14px; outline:none; font-family:inherit; margin-bottom:15px;">
+                    <option value="all">Tất cả khách hàng (Toàn bộ)</option>
+                    <option value="specific">Một Email cụ thể</option>
+                </select>
+
+                <div id="specificEmailBox" style="display:none;">
+                    <label>Nhập Email người nhận</label>
+                    <input type="email" id="notifyEmail" placeholder="khachhang@gmail.com">
+                </div>
+
+                <label>Tiêu đề thông báo *</label>
+                <input type="text" id="notifyTitle" placeholder="VD: Cập nhật Mod mới, Bảo trì hệ thống...">
+
+                <label>Nội dung chi tiết *</label>
+                <textarea id="notifyContent" placeholder="Nhập nội dung thông báo..."></textarea>
+
+                <button class="btn btn-primary" id="sendNotifyBtn" onclick="sendNotification()">🚀 Gửi Thông Báo</button>
+            </div>
+        </div>
+
     </div>
 </main>
 
@@ -113,7 +162,7 @@
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy, serverTimestamp, getDocs, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCP_TyPJThn-JIEK7wIYoPhwlCDsBXVG3A",
@@ -127,10 +176,12 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const filesCol = collection(db, 'files');
+const usersCol = collection(db, 'users');
 
 const ADMIN_PASSWORD = "sammxmodz2024"; // Đổi pass ở đây
 const SESSION_KEY = 'sammx_admin_session';
 
+// DOM Elements
 const loginBox = document.getElementById('loginBox');
 const adminArea = document.getElementById('adminArea');
 const pwdInput = document.getElementById('pwdInput');
@@ -147,9 +198,12 @@ const fileList = document.getElementById('fileList');
 const toast = document.getElementById('toast');
 const countEl = document.getElementById('count');
 const loading = document.getElementById('loading');
+const notifyTarget = document.getElementById('notifyTarget');
+const specificEmailBox = document.getElementById('specificEmailBox');
 
 let files = [], imageData = '', editingId = null, unsubscribe = null;
 
+// --- HELPERS ---
 function showToast(msg, isError=false) {
     toast.textContent = msg; toast.className = 'toast show' + (isError ? ' error' : '');
     clearTimeout(showToast._t); showToast._t = setTimeout(() => toast.classList.remove('show'), 3000);
@@ -175,6 +229,19 @@ function compressImage(file, maxW=800, quality=0.75) {
     });
 }
 
+// --- TAB SWITCHING ---
+window.switchTab = function(tabId, btn) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+}
+
+notifyTarget.addEventListener('change', (e) => {
+    specificEmailBox.style.display = e.target.value === 'specific' ? 'block' : 'none';
+});
+
+// --- AUTH ---
 loginBtn.addEventListener('click', () => {
     if (pwdInput.value === ADMIN_PASSWORD) {
         sessionStorage.setItem(SESSION_KEY, 'ok');
@@ -184,6 +251,7 @@ loginBtn.addEventListener('click', () => {
 });
 pwdInput.addEventListener('keydown', e => { if(e.key === 'Enter') loginBtn.click(); });
 
+// --- LOAD FILES ---
 function subscribeFiles() {
     if (unsubscribe) unsubscribe();
     loading.style.display = 'block'; fileList.innerHTML = '';
@@ -261,6 +329,64 @@ function startEdit(id) {
 async function deleteFile(id) {
     if (!confirm('Chắc chắn xóa?')) return;
     try { await deleteDoc(doc(db, 'files', id)); showToast('🗑 Đã xóa'); } catch (err) { showToast(err.message, true); }
+}
+
+// --- GỬI THÔNG BÁO ---
+window.sendNotification = async function() {
+    const target = notifyTarget.value;
+    const title = document.getElementById('notifyTitle').value.trim();
+    const content = document.getElementById('notifyContent').value.trim();
+    const email = document.getElementById('notifyEmail').value.trim().toLowerCase();
+
+    if (!title || !content) return showToast('Vui lòng nhập đủ Tiêu đề và Nội dung!', true);
+    if (target === 'specific' && !email) return showToast('Vui lòng nhập Email người nhận!', true);
+
+    const btn = document.getElementById('sendNotifyBtn');
+    btn.disabled = true; btn.textContent = '⏳ Đang gửi...';
+
+    try {
+        const newNotif = { title, content, date: new Date().toLocaleString('vi-VN') };
+
+        if (target === 'specific') {
+            // Gửi cho 1 người
+            const docRef = doc(db, "users", email);
+            const docSnap = await getDoc(docRef);
+            if (!docSnap.exists()) throw new Error('Email này không tồn tại trong hệ thống!');
+            
+            const data = docSnap.data();
+            const notifs = data.notifications || [];
+            notifs.push(newNotif);
+            await setDoc(docRef, { ...data, notifications: notifs }, { merge: true });
+            showToast(`✅ Đã gửi cho ${email}`);
+        } else {
+            // Gửi cho tất cả mọi người
+            const querySnapshot = await getDocs(usersCol);
+            if (querySnapshot.empty) return showToast('Chưa có khách hàng nào đăng ký!', true);
+            
+            let count = 0;
+            const promises = [];
+            querySnapshot.forEach((userDoc) => {
+                const data = userDoc.data();
+                const notifs = data.notifications || [];
+                notifs.push(newNotif);
+                promises.push(setDoc(userDoc.ref, { ...data, notifications: notifs }, { merge: true }));
+                count++;
+            });
+            
+            await Promise.all(promises);
+            showToast(`✅ Đã gửi cho toàn bộ ${count} khách hàng!`);
+        }
+        
+        // Xóa form sau khi gửi
+        document.getElementById('notifyTitle').value = '';
+        document.getElementById('notifyContent').value = '';
+        document.getElementById('notifyEmail').value = '';
+
+    } catch (err) {
+        showToast('Lỗi: ' + err.message, true);
+    } finally {
+        btn.disabled = false; btn.textContent = '🚀 Gửi Thông Báo';
+    }
 }
 
 if (sessionStorage.getItem(SESSION_KEY)) { loginBox.style.display = 'none'; adminArea.style.display = 'block'; subscribeFiles(); }
