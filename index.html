@@ -20,22 +20,19 @@
             flex-direction: column;
         }
 
-        /* Hiệu ứng nền */
         body::before {
             content: '';
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at 20% 50%, rgba(255, 0, 100, 0.15), transparent 50%),
-                        radial-gradient(circle at 80% 50%, rgba(0, 150, 255, 0.15), transparent 50%);
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(255,0,100,0.15), transparent 50%),
+                        radial-gradient(circle at 80% 50%, rgba(0,150,255,0.15), transparent 50%);
             z-index: -1;
         }
 
         /* HEADER */
         header {
-            background: rgba(10, 10, 20, 0.9);
+            background: rgba(10,10,20,0.9);
             backdrop-filter: blur(10px);
             border-bottom: 2px solid #ff0066;
             padding: 15px 30px;
@@ -50,7 +47,7 @@
         .logo {
             font-size: 24px;
             font-weight: 900;
-            background: linear-gradient(90deg, #ff0066, #ff6600, #00ccff);
+            background: linear-gradient(90deg,#ff0066,#ff6600,#00ccff);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             letter-spacing: 2px;
@@ -77,14 +74,14 @@
 
         .nav-buttons button:hover {
             background: #ff0066;
-            box-shadow: 0 0 20px rgba(255, 0, 102, 0.6);
+            box-shadow: 0 0 20px rgba(255,0,102,0.6);
         }
 
         .nav-buttons button.active {
             background: #ff0066;
         }
 
-        /* MAIN CONTAINER */
+        /* MAIN */
         main {
             flex: 1;
             padding: 30px;
@@ -93,22 +90,22 @@
             width: 100%;
         }
 
-        /* AUTH SCREEN */
+        /* AUTH */
         .auth-container {
             max-width: 400px;
             margin: 60px auto;
-            background: rgba(20, 20, 30, 0.95);
+            background: rgba(20,20,30,0.95);
             border: 1px solid #333;
             border-radius: 15px;
             padding: 35px;
-            box-shadow: 0 0 40px rgba(255, 0, 102, 0.2);
+            box-shadow: 0 0 40px rgba(255,0,102,0.2);
         }
 
         .auth-container h2 {
             text-align: center;
             margin-bottom: 25px;
             font-size: 26px;
-            background: linear-gradient(90deg, #ff0066, #00ccff);
+            background: linear-gradient(90deg,#ff0066,#00ccff);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -128,13 +125,13 @@
 
         .auth-container input:focus {
             border-color: #ff0066;
-            box-shadow: 0 0 10px rgba(255, 0, 102, 0.3);
+            box-shadow: 0 0 10px rgba(255,0,102,0.3);
         }
 
         .btn-primary {
             width: 100%;
             padding: 12px;
-            background: linear-gradient(90deg, #ff0066, #ff6600);
+            background: linear-gradient(90deg,#ff0066,#ff6600);
             border: none;
             border-radius: 8px;
             color: #fff;
@@ -146,7 +143,7 @@
         }
 
         .btn-primary:hover {
-            box-shadow: 0 0 25px rgba(255, 0, 102, 0.7);
+            box-shadow: 0 0 25px rgba(255,0,102,0.7);
             transform: translateY(-2px);
         }
 
@@ -164,9 +161,7 @@
             text-decoration: none;
         }
 
-        .auth-switch a:hover {
-            text-decoration: underline;
-        }
+        .auth-switch a:hover { text-decoration: underline; }
 
         .error-msg {
             color: #ff4444;
@@ -176,7 +171,7 @@
             min-height: 18px;
         }
 
-        /* HOME PAGE */
+        /* HOME */
         .home-content {
             text-align: center;
             padding: 40px 20px;
@@ -185,7 +180,7 @@
         .hero-title {
             font-size: 48px;
             font-weight: 900;
-            background: linear-gradient(90deg, #ff0066, #ff6600, #00ccff);
+            background: linear-gradient(90deg,#ff0066,#ff6600,#00ccff);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             margin-bottom: 15px;
@@ -207,7 +202,7 @@
         .box-btn {
             width: 220px;
             height: 220px;
-            background: linear-gradient(135deg, rgba(255, 0, 102, 0.2), rgba(0, 204, 255, 0.2));
+            background: linear-gradient(135deg, rgba(255,0,102,0.2), rgba(0,204,255,0.2));
             border: 3px solid #ff0066;
             border-radius: 20px;
             display: flex;
@@ -235,28 +230,116 @@
 
         .box-btn:hover {
             transform: scale(1.08) rotate(-2deg);
-            box-shadow: 0 0 50px rgba(255, 0, 102, 0.8);
+            box-shadow: 0 0 50px rgba(255,0,102,0.8);
             border-color: #00ccff;
         }
 
-        /* ZALO MODAL */
+        /* FILES SECTION */
+        .files-section {
+            max-width: 1100px;
+            margin: 50px auto 0;
+            padding: 0 20px;
+        }
+
+        .files-section h2 {
+            font-size: 26px;
+            text-align: center;
+            margin-bottom: 25px;
+            background: linear-gradient(90deg,#ff0066,#00ccff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        #shopFiles {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .file-card-shop {
+            background: rgba(20,20,30,0.95);
+            border: 1px solid #333;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .file-card-shop:hover {
+            border-color: #ff0066;
+            box-shadow: 0 0 25px rgba(255,0,102,0.4);
+        }
+
+        .file-card-shop img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            background: #111;
+            display: block;
+        }
+
+        .file-card-shop .file-body {
+            padding: 15px;
+        }
+
+        .file-card-shop h3 {
+            font-size: 16px;
+            margin-bottom: 6px;
+            color: #fff;
+            word-break: break-word;
+        }
+
+        .file-card-shop .file-desc {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .file-card-shop .download-btn {
+            display: block;
+            text-align: center;
+            background: linear-gradient(90deg,#ff0066,#ff6600);
+            color: #fff;
+            padding: 10px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .file-card-shop .download-btn:hover {
+            box-shadow: 0 0 20px rgba(255,0,102,0.7);
+        }
+
+        .file-card-shop .file-date {
+            font-size: 11px;
+            color: #555;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        .empty-files {
+            color: #555;
+            text-align: center;
+            grid-column: 1 / -1;
+            padding: 30px;
+        }
+
+        /* MODAL */
         .modal-overlay {
             display: none;
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.85);
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
             backdrop-filter: blur(5px);
             z-index: 1000;
             justify-content: center;
             align-items: center;
         }
 
-        .modal-overlay.show {
-            display: flex;
-        }
+        .modal-overlay.show { display: flex; }
 
         .modal-box {
             background: #151520;
@@ -266,7 +349,7 @@
             max-width: 420px;
             width: 90%;
             text-align: center;
-            box-shadow: 0 0 50px rgba(0, 204, 255, 0.4);
+            box-shadow: 0 0 50px rgba(0,204,255,0.4);
             animation: popIn 0.3s ease;
         }
 
@@ -289,7 +372,7 @@
 
         .zalo-link {
             display: inline-block;
-            background: linear-gradient(90deg, #0068ff, #00ccff);
+            background: linear-gradient(90deg,#0068ff,#00ccff);
             color: #fff;
             padding: 14px 30px;
             border-radius: 30px;
@@ -301,7 +384,7 @@
         }
 
         .zalo-link:hover {
-            box-shadow: 0 0 30px rgba(0, 204, 255, 0.8);
+            box-shadow: 0 0 30px rgba(0,204,255,0.8);
             transform: translateY(-2px);
         }
 
@@ -320,25 +403,23 @@
             color: #ff0066;
         }
 
-        /* NOTIFICATION TOAST */
+        /* TOAST */
         .toast {
             position: fixed;
             top: 80px;
             right: 20px;
-            background: rgba(20, 20, 35, 0.98);
+            background: rgba(20,20,35,0.98);
             border-left: 4px solid #ff0066;
             border-radius: 10px;
             padding: 20px 25px;
             max-width: 350px;
-            box-shadow: 0 0 30px rgba(255, 0, 102, 0.5);
+            box-shadow: 0 0 30px rgba(255,0,102,0.5);
             z-index: 2000;
             transform: translateX(500px);
-            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            transition: transform 0.5s cubic-bezier(0.68,-0.55,0.27,1.55);
         }
 
-        .toast.show {
-            transform: translateX(0);
-        }
+        .toast.show { transform: translateX(0); }
 
         .toast h4 {
             color: #ff0066;
@@ -363,27 +444,25 @@
             cursor: pointer;
         }
 
-        .toast .close-toast:hover {
-            color: #ff0066;
-        }
+        .toast .close-toast:hover { color: #ff0066; }
 
-        /* ACCOUNT PAGE */
+        /* ACCOUNT */
         .account-card {
             max-width: 500px;
             margin: 40px auto;
-            background: rgba(20, 20, 30, 0.95);
+            background: rgba(20,20,30,0.95);
             border: 1px solid #333;
             border-radius: 15px;
             padding: 35px;
             text-align: center;
-            box-shadow: 0 0 40px rgba(0, 204, 255, 0.15);
+            box-shadow: 0 0 40px rgba(0,204,255,0.15);
         }
 
         .avatar {
             width: 90px;
             height: 90px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #ff0066, #00ccff);
+            background: linear-gradient(135deg,#ff0066,#00ccff);
             display: flex;
             justify-content: center;
             align-items: center;
@@ -419,13 +498,9 @@
             border-bottom: 1px solid #222;
         }
 
-        .account-info .info-row:last-child {
-            border-bottom: none;
-        }
+        .account-info .info-row:last-child { border-bottom: none; }
 
-        .account-info .info-label {
-            color: #888;
-        }
+        .account-info .info-label { color: #888; }
 
         .account-info .info-value {
             color: #fff;
@@ -446,36 +521,18 @@
         .btn-logout:hover {
             background: #ff4444;
             color: #fff;
-            box-shadow: 0 0 20px rgba(255, 68, 68, 0.6);
+            box-shadow: 0 0 20px rgba(255,68,68,0.6);
         }
 
-        /* HIDDEN */
-        .hidden {
-            display: none !important;
-        }
+        .hidden { display: none !important; }
 
-        /* Responsive */
         @media (max-width: 600px) {
-            header {
-                padding: 12px 15px;
-            }
-            .logo {
-                font-size: 18px;
-            }
-            .nav-buttons button {
-                padding: 6px 14px;
-                font-size: 12px;
-            }
-            .hero-title {
-                font-size: 30px;
-            }
-            .box-btn {
-                width: 170px;
-                height: 170px;
-            }
-            .box-btn::before {
-                font-size: 50px;
-            }
+            header { padding: 12px 15px; }
+            .logo { font-size: 18px; }
+            .nav-buttons button { padding: 6px 14px; font-size: 12px; }
+            .hero-title { font-size: 30px; }
+            .box-btn { width: 170px; height: 170px; }
+            .box-btn::before { font-size: 50px; }
         }
     </style>
 </head>
@@ -484,9 +541,7 @@
     <!-- HEADER -->
     <header>
         <div class="logo">⚡ SAMM X MODZ</div>
-        <div class="nav-buttons" id="navButtons">
-            <!-- Sẽ render bằng JS -->
-        </div>
+        <div class="nav-buttons" id="navButtons"></div>
     </header>
 
     <!-- MAIN -->
@@ -514,6 +569,12 @@
                         <span>BOX MOD</span>
                     </div>
                 </div>
+            </div>
+
+            <!-- FILES SECTION -->
+            <div class="files-section">
+                <h2>🔥 FILE MOD MỚI NHẤT</h2>
+                <div id="shopFiles"></div>
             </div>
         </div>
 
@@ -553,7 +614,7 @@
         </div>
     </div>
 
-    <!-- TOAST NOTIFICATION -->
+    <!-- TOAST -->
     <div class="toast" id="toast">
         <button class="close-toast" id="closeToast">✕</button>
         <h4>🎉 Chào mừng đến SAMM X MODZ!</h4>
@@ -578,13 +639,13 @@
         const authConfirm = document.getElementById('authConfirm');
         const authSubmit = document.getElementById('authSubmit');
         const authSwitch = document.getElementById('authSwitch');
-        const switchToRegister = document.getElementById('switchToRegister');
         const zaloModal = document.getElementById('zaloModal');
         const closeModal = document.getElementById('closeModal');
         const boxBtn = document.getElementById('boxBtn');
         const logoutBtn = document.getElementById('logoutBtn');
         const toast = document.getElementById('toast');
         const closeToast = document.getElementById('closeToast');
+        const shopFiles = document.getElementById('shopFiles');
 
         // ================== HELPERS ==================
         function saveUsers() {
@@ -609,6 +670,10 @@
             if (screen === 'account') accountScreen.classList.remove('hidden');
         }
 
+        function escapeHtml(s) {
+            return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        }
+
         function renderNav() {
             if (currentUser) {
                 navButtons.innerHTML = `
@@ -617,6 +682,7 @@
                 `;
                 document.getElementById('navHome').onclick = () => {
                     showScreen('home');
+                    renderShopFiles();
                     renderNav();
                 };
                 document.getElementById('navAccount').onclick = () => {
@@ -642,13 +708,12 @@
 
         function showToast() {
             toast.classList.add('show');
-            // Tự động ẩn sau 8 giây
             setTimeout(() => {
                 toast.classList.remove('show');
             }, 8000);
         }
 
-        // ================== AUTH LOGIC ==================
+        // ================== AUTH ==================
         function resetAuthForm() {
             authUsername.value = '';
             authPassword.value = '';
@@ -690,7 +755,6 @@
             }
 
             if (isRegisterMode) {
-                // ĐĂNG KÝ
                 const confirm = authConfirm.value.trim();
                 if (password !== confirm) {
                     authError.textContent = 'Mật khẩu nhập lại không khớp!';
@@ -707,10 +771,8 @@
                 saveUsers();
                 setCurrentUser(username);
                 authError.textContent = '';
-                // Đăng ký xong tự đăng nhập
                 enterShop(true);
             } else {
-                // ĐĂNG NHẬP
                 if (!users[username]) {
                     authError.textContent = 'Tài khoản không tồn tại!';
                     return;
@@ -725,7 +787,6 @@
             }
         });
 
-        // Enter để submit
         [authUsername, authPassword, authConfirm].forEach(input => {
             input.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter') authSubmit.click();
@@ -735,10 +796,31 @@
         // ================== ENTER SHOP ==================
         function enterShop(showWelcome) {
             showScreen('home');
+            renderShopFiles();
             renderNav();
-            if (showWelcome) {
-                showToast();
+            if (showWelcome) showToast();
+        }
+
+        // ================== RENDER FILE MOD ==================
+        function renderShopFiles() {
+            const files = JSON.parse(localStorage.getItem('sammxmodz_files') || '[]');
+            if (!shopFiles) return;
+            if (!files.length) {
+                shopFiles.innerHTML = '<div class="empty-files">Chưa có file Mod nào. Tham gia BOX để nhận thông báo mới!</div>';
+                return;
             }
+            shopFiles.innerHTML = files.map(f => `
+                <div class="file-card-shop">
+                    <img src="${f.image}" alt="${escapeHtml(f.title)}"
+                         onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22260%22 height=%22170%22><rect fill=%22%23111%22 width=%22260%22 height=%22170%22/><text x=%22130%22 y=%2290%22 fill=%22%23666%22 font-size=%2214%22 text-anchor=%22middle%22>No Image</text></svg>'">
+                    <div class="file-body">
+                        <h3>${escapeHtml(f.title)}</h3>
+                        ${f.desc ? `<p class="file-desc">${escapeHtml(f.desc)}</p>` : ''}
+                        <a href="${f.link}" target="_blank" class="download-btn">⬇ TẢI FILE</a>
+                        <div class="file-date">📅 ${f.date}</div>
+                    </div>
+                </div>
+            `).join('');
         }
 
         // ================== BOX ==================
@@ -779,6 +861,7 @@
         function init() {
             if (currentUser && users[currentUser]) {
                 showScreen('home');
+                renderShopFiles();
                 renderNav();
                 showToast();
             } else {
