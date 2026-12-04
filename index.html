@@ -60,7 +60,7 @@
     /* Chỉ hiển thị màn hình chặn khi là điện thoại (màn hình dọc) */
     @media (max-width: 900px) and (orientation: portrait) {
         #rotate-device { display: flex; }
-        header, main, .music-btn { display: none !important; }
+        header, main { display: none !important; }
     }
 
     /* HEADER */
@@ -110,18 +110,6 @@
         cursor: pointer; transition: 0.3s; 
     }
     .btn-glass:hover { background: rgba(255,255,255,.15); border-color: #fff; }
-
-    /* NÚT NHẠC NỔI */
-    .music-btn {
-        position: fixed; bottom: 30px; left: 30px; z-index: 990;
-        width: 50px; height: 50px; border-radius: 50%;
-        background: var(--glass); backdrop-filter: blur(10px); border: 1px solid var(--purple);
-        color: #fff; font-size: 20px; display: flex; justify-content: center; align-items: center;
-        cursor: pointer; transition: 0.3s; box-shadow: 0 0 20px rgba(138,43,226,.4);
-    }
-    .music-btn:hover { transform: scale(1.1); border-color: var(--cyan); box-shadow: 0 0 25px rgba(0,229,255,.5); }
-    .music-btn.playing { animation: spin 4s linear infinite; border-color: var(--cyan); color: var(--cyan); }
-    @keyframes spin { 100% { transform: rotate(360deg); } }
 
     /* SIDEBAR MENU */
     .sidebar { 
@@ -322,19 +310,17 @@
 </head>
 <body>
 
-<!-- MÀN HÌNH YÊU CẦU XOAY NGANG (Hiện khi dùng điện thoại ở chế độ dọc) -->
+<!-- MÀN HÌNH YÊU CẦU XOAY NGANG -->
 <div id="rotate-device">
     <div class="icon">📱</div>
     <h2>VUI LÒNG XOAY NGANG</h2>
     <p>Để có trải nghiệm xem Shop tốt nhất, bạn hãy xoay ngang điện thoại của mình.</p>
 </div>
 
-<!-- NHẠC NỀN -->
+<!-- NHẠC NỀN (ẨN HOÀN TOÀN) -->
 <audio id="bgMusic" loop>
     <source src="https://files.catbox.moe/8n9r8d.mp3" type="audio/mpeg">
 </audio>
-<!-- NÚT BẬT/TẮT NHẠC -->
-<div class="music-btn" id="musicBtn" onclick="toggleMusic()" title="Bật/Tắt nhạc">🎵</div>
 
 <header>
     <div class="menu-btn" onclick="toggleSidebar()">☰</div>
@@ -519,24 +505,8 @@ const headerActions = document.getElementById('headerActions');
 
 let allFiles = [], keyword = '', isRegisterMode = false, currentUser = null;
 
-// --- XỬ LÝ NHẠC NỀN ---
+// --- NHẠC NỀN (CHỈ PHÁT KHI ĐĂNG NHẬP) ---
 const bgMusic = document.getElementById('bgMusic');
-const musicBtn = document.getElementById('musicBtn');
-let isMusicPlaying = false;
-
-window.toggleMusic = function() {
-    if (isMusicPlaying) {
-        bgMusic.pause();
-        musicBtn.classList.remove('playing');
-        musicBtn.style.color = '#fff';
-    } else {
-        bgMusic.play().then(() => {
-            musicBtn.classList.add('playing');
-            musicBtn.style.color = 'var(--cyan)';
-        }).catch(e => console.log("Lỗi phát nhạc: ", e));
-    }
-    isMusicPlaying = !isMusicPlaying;
-};
 
 // SIDEBAR
 window.toggleSidebar = function() {
@@ -602,6 +572,7 @@ window.logout = function() {
     if(confirm('Bạn muốn đăng xuất?')) {
         localStorage.removeItem('sammx_user');
         currentUser = null; 
+        bgMusic.pause(); // Tắt nhạc khi đăng xuất
         renderHeader(); render();
         document.getElementById('profileModal').classList.remove('show');
     }
@@ -650,12 +621,10 @@ window.handleAuth = async function() {
         document.getElementById('authModal').classList.remove('show');
         renderHeader(); render();
 
-        bgMusic.play().then(() => {
-            isMusicPlaying = true;
-            musicBtn.classList.add('playing');
-            musicBtn.style.color = 'var(--cyan)';
-        }).catch(e => console.log("Trình duyệt chặn autoplay: ", e));
+        // TỰ ĐỘNG BẬT NHẠC KHI ĐĂNG NHẬP (Hợp lệ với chính sách trình duyệt)
+        bgMusic.play().catch(e => console.log("Lỗi phát nhạc:", e));
 
+        // THÔNG BÁO CHÀO MỪNG
         setTimeout(() => {
             alert(`Chào mừng ${currentUser.username} đến với SAMM X MODZ!\n\n- Shop chuyên cung cấp Mod Game VIP.\n- Hỗ trợ 24/7 qua Zalo.\n- Chúc bạn có những trải nghiệm tuyệt vời!`);
         }, 500);
