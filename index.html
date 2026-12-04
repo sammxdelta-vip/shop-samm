@@ -56,20 +56,22 @@
     
     .header-actions { display: flex; align-items: center; gap: 15px; }
     
+    /* AVATAR VIP & USER CARD */
     .user-card { 
         display: flex; align-items: center; gap: 12px; 
-        background: linear-gradient(135deg, rgba(138,43,226,.2), rgba(0,229,255,.05)); 
-        border: 1px solid rgba(255,255,255,.1); padding: 6px 18px 6px 6px; border-radius: 40px; 
-        cursor: pointer; transition: 0.3s; backdrop-filter: blur(10px);
+        background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); 
+        padding: 5px 15px 5px 5px; border-radius: 40px; cursor: pointer; transition: 0.3s; 
     }
     .user-card:hover { border-color: var(--cyan); box-shadow: 0 0 20px rgba(0,229,255,.3); transform: translateY(-2px); }
     
-    .avatar { 
-        width: 36px; height: 36px; background: linear-gradient(135deg, var(--purple), var(--pink)); 
-        border-radius: 50%; display: flex; align-items: center; justify-content: center; 
-        font-weight: 900; color: #fff; font-size: 16px; font-family: 'Orbitron'; 
-        box-shadow: 0 0 10px rgba(255,0,127,.5);
+    /* Ảnh Avatar Custom */
+    .avatar-img { 
+        width: 38px; height: 38px; border-radius: 50%; object-fit: cover; 
+        border: 2px solid var(--purple); box-shadow: 0 0 10px rgba(138,43,226,.6);
+        transition: 0.3s;
     }
+    .user-card:hover .avatar-img { border-color: var(--cyan); }
+    
     .user-name { font-size: 14px; font-weight: 700; color: #fff; letter-spacing: 0.5px; }
     
     .btn-glass { 
@@ -182,73 +184,112 @@
     .btn-download.locked::before { background: #ff4444; }
     .btn-download.locked:hover { color: #fff; box-shadow: 0 0 25px rgba(255,68,68,.6); }
 
-    /* MODALS (VIP GLASS) */
-    .modal { display: none; position: fixed; inset: 0; background: rgba(2,2,5,.85); backdrop-filter: blur(15px); z-index: 1000; justify-content: center; align-items: center; padding: 20px; opacity: 0; transition: 0.4s; }
+    /* =========================================
+       MODALS - GIAO DIỆN TRẮNG (LIGHT THEME)
+       ========================================= */
+    .modal { 
+        display: none; position: fixed; inset: 0; 
+        background: rgba(0,0,0,0.7); backdrop-filter: blur(8px); 
+        z-index: 1000; justify-content: center; align-items: center; 
+        padding: 20px; opacity: 0; transition: 0.3s; 
+    }
     .modal.show { display: flex; opacity: 1; }
+    
+    /* Khung màu trắng */
     .modal-content { 
-        background: rgba(15,15,25,.8); backdrop-filter: blur(30px); 
-        border: 1px solid rgba(255,255,255,.1); border-radius: 30px; 
-        width: 100%; max-width: 460px; padding: 45px; position: relative; 
-        box-shadow: 0 40px 80px rgba(0,0,0,0.8), inset 0 0 0 1px rgba(255,255,255,0.05); 
+        background: #ffffff; 
+        border-radius: 24px; 
+        width: 100%; max-width: 460px; padding: 40px; position: relative; 
+        box-shadow: 0 25px 50px rgba(0,0,0,0.5); 
         transform: scale(0.9) translateY(20px); transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+        color: #333; /* Chữ màu tối */
     }
     .modal.show .modal-content { transform: scale(1) translateY(0); }
     
     .close-btn { 
-        position: absolute; top: 25px; right: 25px; background: rgba(255,255,255,.05); border: none; 
-        color: var(--muted); width: 36px; height: 36px; border-radius: 50%; font-size: 20px; 
+        position: absolute; top: 20px; right: 20px; background: #f0f0f0; border: none; 
+        color: #666; width: 36px; height: 36px; border-radius: 50%; font-size: 20px; 
         cursor: pointer; transition: 0.3s; display: flex; justify-content: center; align-items: center; 
     }
-    .close-btn:hover { background: rgba(255,0,127,.2); color: var(--pink); transform: rotate(90deg); }
+    .close-btn:hover { background: #ffebee; color: #ff4444; transform: rotate(90deg); }
     
-    .modal h2 { font-family: 'Orbitron', sans-serif; text-align: center; margin-bottom: 30px; font-size: 26px; color: #fff; letter-spacing: 1px; text-shadow: 0 0 20px rgba(138,43,226,.5); }
-    
-    .form-group { margin-bottom: 25px; position: relative; }
-    .form-group label { display: block; color: var(--muted); margin-bottom: 10px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
-    .form-group input { 
-        width: 100%; padding: 16px 20px; background: rgba(0,0,0,.6); border: 1px solid rgba(255,255,255,.1); 
-        border-radius: 14px; color: #fff; font-family: inherit; font-size: 15px; outline: none; transition: 0.3s; 
+    .modal h2 { 
+        font-family: 'Orbitron', sans-serif; text-align: center; margin-bottom: 25px; 
+        font-size: 24px; color: #111; letter-spacing: 1px; 
     }
-    .form-group input:focus { border-color: var(--purple); box-shadow: 0 0 20px rgba(138,43,226,.3); background: rgba(0,0,0,.8); }
+    
+    .form-group { margin-bottom: 20px; position: relative; }
+    .form-group label { display: block; color: #555; margin-bottom: 8px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .form-group input { 
+        width: 100%; padding: 15px 18px; background: #f8f9fa; border: 2px solid #eee; 
+        border-radius: 12px; color: #111; font-family: inherit; font-size: 15px; outline: none; transition: 0.3s; font-weight: 600;
+    }
+    .form-group input:focus { border-color: var(--purple); background: #fff; box-shadow: 0 0 15px rgba(138,43,226,.15); }
     
     .btn-submit { 
         width: 100%; padding: 16px; background: linear-gradient(135deg, var(--purple), var(--pink)); 
-        color: #fff; border: none; border-radius: 14px; font-weight: 800; font-size: 16px; cursor: pointer; 
+        color: #fff; border: none; border-radius: 12px; font-weight: 800; font-size: 16px; cursor: pointer; 
         margin-top: 10px; transition: 0.3s; box-shadow: 0 10px 20px rgba(255,0,127,.3); 
         text-transform: uppercase; letter-spacing: 1px;
     }
-    .btn-submit:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(255,0,127,.5); }
-    .btn-submit:disabled { opacity: 0.5; transform: none; box-shadow: none; cursor: not-allowed; }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 15px 30px rgba(255,0,127,.4); }
     
-    .switch-form { text-align: center; margin-top: 30px; font-size: 14px; color: var(--muted); }
-    .switch-form a { color: var(--cyan); cursor: pointer; font-weight: 700; text-decoration: none; transition: 0.3s; }
-    .switch-form a:hover { text-shadow: 0 0 10px var(--cyan); }
+    .switch-form { text-align: center; margin-top: 25px; font-size: 14px; color: #666; font-weight: 600; }
+    .switch-form a { color: var(--purple); cursor: pointer; font-weight: 800; text-decoration: none; transition: 0.3s; }
+    .switch-form a:hover { text-decoration: underline; }
 
-    /* MAIL TABS VIP */
-    .mail-tabs { display: flex; gap: 15px; margin-bottom: 25px; background: rgba(0,0,0,.4); padding: 8px; border-radius: 16px; border: 1px solid rgba(255,255,255,.05); }
-    .tab-btn { flex: 1; background: none; border: none; color: var(--muted); font-family: inherit; font-weight: 700; font-size: 14px; cursor: pointer; padding: 12px; border-radius: 10px; transition: 0.3s; }
-    .tab-btn.active { color: #fff; background: rgba(255,255,255,.1); box-shadow: 0 5px 15px rgba(0,0,0,.3); }
+    /* MAIL TABS TRẮNG */
+    .mail-tabs { display: flex; gap: 10px; margin-bottom: 20px; background: #f0f2f5; padding: 6px; border-radius: 12px; }
+    .tab-btn { flex: 1; background: none; border: none; color: #777; font-family: inherit; font-weight: 700; font-size: 14px; cursor: pointer; padding: 10px; border-radius: 8px; transition: 0.3s; }
+    .tab-btn.active { color: #111; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
     
-    .history-list { max-height: 50vh; overflow-y: auto; padding-right: 10px; }
+    .history-list { max-height: 50vh; overflow-y: auto; padding-right: 5px; }
     .history-item { 
         display: flex; justify-content: space-between; align-items: center; 
-        background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.05); 
-        padding: 18px; border-radius: 16px; margin-bottom: 15px; transition: 0.3s; 
+        background: #f8f9fa; border: 1px solid #eee; 
+        padding: 15px; border-radius: 12px; margin-bottom: 12px; transition: 0.3s; 
     }
-    .history-item:hover { background: rgba(255,255,255,.08); border-color: rgba(0,229,255,.3); transform: translateX(5px); }
-    .history-item h4 { color: #fff; font-size: 15px; margin-bottom: 6px; font-weight: 600; } 
-    .history-item small { color: var(--muted); font-size: 12px; }
+    .history-item:hover { background: #fff; border-color: #ddd; transform: translateX(3px); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+    .history-item h4 { color: #111; font-size: 15px; margin-bottom: 4px; font-weight: 700; } 
+    .history-item small { color: #888; font-size: 12px; font-weight: 500; }
     
     .btn-redownload { 
-        background: rgba(0,229,255,.1); border: 1px solid var(--cyan); color: var(--cyan); 
-        padding: 8px 18px; border-radius: 10px; text-decoration: none; font-size: 13px; font-weight: 800; transition: 0.3s; 
+        background: #fff; border: 1px solid var(--purple); color: var(--purple); 
+        padding: 8px 15px; border-radius: 8px; text-decoration: none; font-size: 12px; font-weight: 800; transition: 0.3s; 
     }
-    .btn-redownload:hover { background: var(--cyan); color: #000; box-shadow: 0 0 15px rgba(0,229,255,.4); }
+    .btn-redownload:hover { background: var(--purple); color: #fff; box-shadow: 0 5px 15px rgba(138,43,226,.3); }
+
+    /* THÔNG TIN SHOP (PROFILE MODAL) */
+    .profile-header { text-align: center; margin-bottom: 25px; }
+    .profile-avatar { 
+        width: 90px; height: 90px; border-radius: 50%; object-fit: cover; 
+        border: 3px solid var(--purple); box-shadow: 0 10px 20px rgba(138,43,226,.3);
+        margin: 0 auto 15px auto; display: block;
+    }
+    .profile-name { font-family: 'Orbitron', sans-serif; font-size: 22px; color: #111; margin-bottom: 5px; }
+    .profile-title { color: var(--cyan); font-weight: 700; font-size: 14px; background: rgba(0,229,255,.1); display: inline-block; padding: 4px 12px; border-radius: 20px; }
+    
+    .info-list { margin-top: 25px; }
+    .info-row { 
+        display: flex; align-items: center; gap: 15px; background: #f8f9fa; 
+        padding: 15px; border-radius: 12px; margin-bottom: 12px; 
+        border: 1px solid #eee; transition: 0.3s;
+    }
+    .info-row:hover { background: #fff; border-color: var(--purple); transform: translateX(5px); }
+    .info-icon { 
+        width: 40px; height: 40px; background: linear-gradient(135deg, var(--purple), var(--cyan)); 
+        border-radius: 10px; display: flex; justify-content: center; align-items: center; 
+        color: #fff; font-size: 20px; flex-shrink: 0;
+    }
+    .info-text h5 { color: #888; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; font-weight: 700; }
+    .info-text p { color: #111; font-weight: 700; font-size: 15px; }
+    .info-text a { color: var(--purple); text-decoration: none; font-weight: 700; font-size: 15px; }
+    .info-text a:hover { text-decoration: underline; }
 
     /* LOADING & IMAGE */
     .loading { text-align: center; color: var(--cyan); padding: 80px; font-family: 'Orbitron', sans-serif; font-weight: 700; letter-spacing: 3px; font-size: 18px; animation: pulse 1.5s infinite; }
     @keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
-    .empty { text-align: center; color: var(--muted); padding: 50px; font-size: 16px; grid-column: 1 / -1; }
+    .empty { text-align: center; color: #888; padding: 30px; font-size: 15px; font-weight: 500; }
     
     .image-modal { max-width: 95vw; max-height: 90vh; border-radius: 16px; object-fit: contain; box-shadow: 0 0 80px rgba(0,229,255,.2); animation: zoomIn 0.3s; }
     @keyframes zoomIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
@@ -260,7 +301,7 @@
         .modal-content { padding: 30px 20px; } 
         .user-name { display: none; } 
         .header-actions { gap: 10px; } 
-        .user-card { padding: 5px; } 
+        .user-card { padding: 4px; }
         .zalo-vip { font-size: 14px; padding: 12px 20px; }
         main { padding-top: 120px; }
         .product-card { border-radius: 20px; }
@@ -295,7 +336,7 @@
     <div class="product-grid" id="productGrid"></div>
 </main>
 
-<!-- MODAL AUTH (ĐÃ BỎ OTP) -->
+<!-- MODAL AUTH (TRẮNG) -->
 <div class="modal" id="authModal">
     <div class="modal-content">
         <button class="close-btn" onclick="document.getElementById('authModal').classList.remove('show')">✕</button>
@@ -322,16 +363,55 @@
     </div>
 </div>
 
-<!-- MODAL MAIL (VIP) -->
+<!-- MODAL MAIL (TRẮNG) -->
 <div class="modal" id="mailModal">
-    <div class="modal-content" style="max-width: 540px;">
+    <div class="modal-content" style="max-width: 500px;">
         <button class="close-btn" onclick="document.getElementById('mailModal').classList.remove('show')">✕</button>
-        <h2>📬 HÒM THƯ VIP</h2>
+        <h2>📬 HÒM THƯ CỦA BẠN</h2>
         <div class="mail-tabs">
             <button class="tab-btn active" onclick="switchMailTab('history', this)">Lịch sử tải</button>
             <button class="tab-btn" onclick="switchMailTab('notifications', this)">Thông báo</button>
         </div>
         <div class="history-list" id="historyList"></div>
+    </div>
+</div>
+
+<!-- MODAL THÔNG TIN SHOP / AVATAR (TRẮNG) -->
+<div class="modal" id="profileModal">
+    <div class="modal-content" style="max-width: 400px;">
+        <button class="close-btn" onclick="document.getElementById('profileModal').classList.remove('show')">✕</button>
+        
+        <div class="profile-header">
+            <img src="https://files.catbox.moe/2am8i2.png" alt="Shop Avatar" class="profile-avatar">
+            <h2 class="profile-name">SAMM X MODZ</h2>
+            <div class="profile-title">HỖ TRỢ 24/7</div>
+        </div>
+
+        <div class="info-list">
+            <div class="info-row">
+                <div class="info-icon">📞</div>
+                <div class="info-text">
+                    <h5>Số điện thoại / Zalo</h5>
+                    <p><a href="tel:0987654321">0987.654.321</a></p>
+                </div>
+            </div>
+            <div class="info-row">
+                <div class="info-icon" style="font-size:16px; font-weight:900;">Z</div>
+                <div class="info-text">
+                    <h5>Cộng đồng Zalo</h5>
+                    <p><a href="https://zalo.me/g/gnzihjytkyzkwy3q4xva" target="_blank">Tham gia Group hỗ trợ</a></p>
+                </div>
+            </div>
+            <div class="info-row">
+                <div class="info-icon">💎</div>
+                <div class="info-text">
+                    <h5>Dịch vụ</h5>
+                    <p>Chuyên cung cấp Mod Game VIP</p>
+                </div>
+            </div>
+        </div>
+        
+        <button class="btn-submit" onclick="logout()" style="background: #ff4444; margin-top: 15px; box-shadow:0 10px 20px rgba(255,68,68,.3);">Đăng Xuất</button>
     </div>
 </div>
 
@@ -377,16 +457,15 @@ function loadSession() {
     const userStr = localStorage.getItem('sammx_user');
     if(userStr) currentUser = JSON.parse(userStr);
     renderHeader();
-    render(); // Render lại để cập nhật trạng thái nút tải
+    render(); 
 }
 
 function renderHeader() {
     if(currentUser) {
-        const firstLetter = currentUser.username.charAt(0).toUpperCase();
         headerActions.innerHTML = `
             <button class="btn-glass btn-mail" onclick="openMail()">📬 Hòm Thư</button>
-            <div class="user-card" onclick="logout()" title="Bấm để đăng xuất">
-                <div class="avatar">${firstLetter}</div>
+            <div class="user-card" onclick="openProfile()" title="Xem thông tin">
+                <img src="https://files.catbox.moe/2am8i2.png" alt="avatar" class="avatar-img">
                 <span class="user-name">${currentUser.username}</span>
             </div>
         `;
@@ -395,12 +474,17 @@ function renderHeader() {
     }
 }
 
+window.openProfile = function() {
+    document.getElementById('profileModal').classList.add('show');
+}
+
 window.logout = function() {
     if(confirm('Bạn muốn đăng xuất?')) {
         localStorage.removeItem('sammx_user');
         currentUser = null; 
         renderHeader();
-        render(); // Khóa lại các nút tải
+        render();
+        document.getElementById('profileModal').classList.remove('show');
     }
 }
 
@@ -438,7 +522,6 @@ window.handleAuth = async function() {
         if(!username) return alert('Vui lòng nhập Tên tài khoản!');
         if (docSnap.exists()) return alert('Email này đã được đăng ký!');
         
-        // Đăng ký trực tiếp (không cần OTP)
         await setDoc(docRef, { username: username, password: pwd, history: [], notifications: [] });
         alert('Đăng ký thành công! Hãy đăng nhập.');
         toggleAuthMode();
@@ -449,7 +532,7 @@ window.handleAuth = async function() {
         localStorage.setItem('sammx_user', JSON.stringify(currentUser));
         document.getElementById('authModal').classList.remove('show');
         renderHeader();
-        render(); // Cập nhật lại nút tải thành công
+        render();
     }
 }
 
@@ -492,30 +575,27 @@ window.switchMailTab = function(tabName, btn) {
         else {
             [...currentMailData.notifications].reverse().forEach(item => {
                 list.innerHTML += `
-                    <div class="history-item" style="border-left: 3px solid var(--pink); background:rgba(255,0,127,.05);">
-                        <div><h4 style="color:var(--pink);">${item.title}</h4><p style="font-size:13px; margin:5px 0; color:#ddd; line-height:1.5;">${item.content}</p><small>${item.date}</small></div>
+                    <div class="history-item" style="border-left: 4px solid var(--purple); background:#fff;">
+                        <div><h4 style="color:var(--purple);">${item.title}</h4><p style="font-size:13px; margin:5px 0; color:#555; line-height:1.5;">${item.content}</p><small>${item.date}</small></div>
                     </div>`;
             });
         }
     }
 }
 
-// --- TẢI FILE (BẮT BUỘC ĐĂNG NHẬP) ---
+// --- TẢI FILE ---
 window.downloadFile = async function(id) {
-    // 1. Kiểm tra đăng nhập
     if (!currentUser) {
         alert('Vui lòng đăng nhập để tải file!');
-        openAuth(); // Mở bảng đăng nhập
+        openAuth();
         return;
     }
 
-    // 2. Nếu đã đăng nhập thì cho tải
     const file = allFiles.find(f => f.id === id);
     if (!file) return;
     
     window.open(file.link, '_blank');
 
-    // 3. Lưu lịch sử
     const docRef = doc(db, "users", currentUser.email);
     const docSnap = await getDoc(docRef);
     if (docSnap.exists()) {
@@ -536,7 +616,6 @@ window.expandImage = function(src) {
 function applyTilt() {
     const cards = document.querySelectorAll('.product-card');
     cards.forEach(card => {
-        // Xóa event cũ để tránh bị nhân đôi
         card.onmousemove = null;
         card.onmouseleave = null;
         
@@ -570,7 +649,6 @@ function render() {
 
     grid.innerHTML = '';
     filtered.forEach(f => {
-        // Kiểm tra xem đã đăng nhập chưa để hiện nút phù hợp
         const isLocked = !currentUser;
         const btnClass = isLocked ? 'btn-download locked' : 'btn-download';
         const btnText = isLocked ? '🔒 Đăng Nhập Để Tải' : '📥 TẢI XUỐNG NGAY';
