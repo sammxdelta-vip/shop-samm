@@ -78,7 +78,19 @@
     }
     .btn-glass:hover { background: rgba(255,255,255,.15); border-color: #fff; }
 
-    /* SIDEBAR MENU (3 GẠCH) */
+    /* NÚT NHẠC NỔI */
+    .music-btn {
+        position: fixed; bottom: 30px; left: 30px; z-index: 990;
+        width: 50px; height: 50px; border-radius: 50%;
+        background: var(--glass); backdrop-filter: blur(10px); border: 1px solid var(--purple);
+        color: #fff; font-size: 20px; display: flex; justify-content: center; align-items: center;
+        cursor: pointer; transition: 0.3s; box-shadow: 0 0 20px rgba(138,43,226,.4);
+    }
+    .music-btn:hover { transform: scale(1.1); border-color: var(--cyan); box-shadow: 0 0 25px rgba(0,229,255,.5); }
+    .music-btn.playing { animation: spin 4s linear infinite; border-color: var(--cyan); color: var(--cyan); }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+
+    /* SIDEBAR MENU */
     .sidebar { 
         position: fixed; top: 0; left: -320px; width: 300px; height: 100vh; 
         background: rgba(10, 10, 18, 0.95); backdrop-filter: blur(20px); 
@@ -275,6 +287,13 @@
 </head>
 <body>
 
+<!-- NHẠC NỀN -->
+<audio id="bgMusic" loop>
+    <source src="https://files.catbox.moe/8n9r8d.mp3" type="audio/mpeg">
+</audio>
+<!-- NÚT BẬT/TẮT NHẠC -->
+<div class="music-btn" id="musicBtn" onclick="toggleMusic()" title="Bật/Tắt nhạc">🎵</div>
+
 <header>
     <div class="menu-btn" onclick="toggleSidebar()">☰</div>
     <span class="logo">SAMM X MODZ</span>
@@ -458,6 +477,25 @@ const headerActions = document.getElementById('headerActions');
 
 let allFiles = [], keyword = '', isRegisterMode = false, currentUser = null;
 
+// --- XỬ LÝ NHẠC NỀN ---
+const bgMusic = document.getElementById('bgMusic');
+const musicBtn = document.getElementById('musicBtn');
+let isMusicPlaying = false;
+
+window.toggleMusic = function() {
+    if (isMusicPlaying) {
+        bgMusic.pause();
+        musicBtn.classList.remove('playing');
+        musicBtn.style.color = '#fff';
+    } else {
+        bgMusic.play().then(() => {
+            musicBtn.classList.add('playing');
+            musicBtn.style.color = 'var(--cyan)';
+        }).catch(e => console.log("Lỗi phát nhạc: ", e));
+    }
+    isMusicPlaying = !isMusicPlaying;
+};
+
 // SIDEBAR
 window.toggleSidebar = function() {
     const sb = document.getElementById('sidebar');
@@ -570,6 +608,13 @@ window.handleAuth = async function() {
         document.getElementById('authModal').classList.remove('show');
         renderHeader(); render();
 
+        // TỰ ĐỘNG PHÁT NHẠC KHI ĐĂNG NHẬP THÀNH CÔNG
+        bgMusic.play().then(() => {
+            isMusicPlaying = true;
+            musicBtn.classList.add('playing');
+            musicBtn.style.color = 'var(--cyan)';
+        }).catch(e => console.log("Trình duyệt chặn autoplay: ", e));
+
         // THÔNG BÁO CHÀO MỪNG
         setTimeout(() => {
             alert(`Chào mừng ${currentUser.username} đến với SAMM X MODZ!\n\n- Shop chuyên cung cấp Mod Game VIP.\n- Hỗ trợ 24/7 qua Zalo.\n- Chúc bạn có những trải nghiệm tuyệt vời!`);
@@ -592,14 +637,11 @@ window.selectAmount = function(btn, amount) {
     const img = document.getElementById('qrImage');
     const text = document.getElementById('qrText');
     
-    // Sử dụng VietQR API để tự động tạo mã QR đúng số tiền
-    // Ngân hàng: MB Bank (ví dụ), STK: 0355757211, Nội dung: UNG HO SHOP
     const bankId = 'mbbank'; 
-    const accountNo = '0355757211'; 
-    const accountName = 'SAMM X MODZ';
+    const accountNo = '2333612345555'; // Đã cập nhật số TK MB Bank của bạn
+    const accountName = 'SAMM X MODZ'; // Bạn có thể sửa thành tên không dấu của bạn
     const memo = 'UNG HO SHOP';
     
-    // API tạo ảnh QR
     const qrUrl = `https://img.vietqr.io/image/${bankId}-${accountNo}-compact2.png?amount=${amount}&addInfo=${encodeURIComponent(memo)}&accountName=${encodeURIComponent(accountName)}`;
     
     img.src = qrUrl;
