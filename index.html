@@ -146,7 +146,6 @@
     }
     .product-card:hover { box-shadow: 0 30px 60px rgba(0,0,0,0.8), 0 0 40px rgba(138,43,226,0.2); }
     
-    /* Viền Gradient phát sáng */
     .product-card::after { 
         content: ''; position: absolute; inset: 0; border-radius: 24px; padding: 2px; 
         background: linear-gradient(135deg, var(--cyan), var(--purple), var(--pink)); 
@@ -177,6 +176,11 @@
     .btn-download:hover::before { width: 100%; }
     .btn-download:hover { color: #000; box-shadow: 0 0 25px rgba(0,229,255,.6); }
     .btn-download:active { transform: scale(0.96); }
+
+    /* NÚT BỊ KHÓA KHI CHƯA ĐĂNG NHẬP */
+    .btn-download.locked { border-color: #ff4444; color: #ff4444; }
+    .btn-download.locked::before { background: #ff4444; }
+    .btn-download.locked:hover { color: #fff; box-shadow: 0 0 25px rgba(255,68,68,.6); }
 
     /* MODALS (VIP GLASS) */
     .modal { display: none; position: fixed; inset: 0; background: rgba(2,2,5,.85); backdrop-filter: blur(15px); z-index: 1000; justify-content: center; align-items: center; padding: 20px; opacity: 0; transition: 0.4s; }
@@ -291,7 +295,7 @@
     <div class="product-grid" id="productGrid"></div>
 </main>
 
-<!-- MODAL AUTH (VIP) -->
+<!-- MODAL AUTH (ĐÃ BỎ OTP) -->
 <div class="modal" id="authModal">
     <div class="modal-content">
         <button class="close-btn" onclick="document.getElementById('authModal').classList.remove('show')">✕</button>
@@ -303,7 +307,7 @@
                 <input type="text" id="authUsername" placeholder="VD: sammmodz">
             </div>
             <div class="form-group">
-                <label>Email (Gmail)</label>
+                <label>Email (Bắt buộc @gmail.com)</label>
                 <input type="email" id="authEmail" placeholder="email@gmail.com">
             </div>
             <div class="form-group">
@@ -314,18 +318,6 @@
             <div class="switch-form">
                 <span id="authSwitchText">Chưa có tài khoản?</span> <a onclick="toggleAuthMode()" id="authSwitchBtn">Đăng ký ngay</a>
             </div>
-        </div>
-
-        <div id="authStep2" style="display:none;">
-            <h2>XÁC MINH GMAIL</h2>
-            <p style="text-align:center; font-size:13px; color:var(--muted); margin-bottom:25px; line-height:1.6;">
-                Mã OTP đã được gửi tới hòm thư của bạn.<br>
-                <i style="font-size:12px; color:var(--pink); background:rgba(255,0,127,.1); padding:4px 10px; border-radius:6px; display:inline-block; margin-top:5px;">Mã test: <span id="otpDisplay" style="font-weight:900; font-family:'Orbitron'; font-size:14px; color:#fff;"></span></i>
-            </p>
-            <div class="form-group">
-                <input type="text" id="otpInput" placeholder="123456" maxlength="6" style="text-align:center; letter-spacing:8px; font-size:26px; font-family:'Orbitron'; font-weight:bold; padding:15px;">
-            </div>
-            <button class="btn-submit" id="verifyOtpBtn" onclick="verifyOTP()">Xác Minh Ngay</button>
         </div>
     </div>
 </div>
@@ -372,7 +364,6 @@ const searchInput = document.getElementById('searchInput');
 const headerActions = document.getElementById('headerActions');
 
 let allFiles = [], keyword = '', isRegisterMode = false, currentUser = null;
-let tempRegData = null; 
 
 // --- HEADER SCROLL EFFECT ---
 window.addEventListener('scroll', () => {
@@ -386,6 +377,7 @@ function loadSession() {
     const userStr = localStorage.getItem('sammx_user');
     if(userStr) currentUser = JSON.parse(userStr);
     renderHeader();
+    render(); // Render lại để cập nhật trạng thái nút tải
 }
 
 function renderHeader() {
@@ -404,16 +396,17 @@ function renderHeader() {
 }
 
 window.logout = function() {
-    if(confirm('Bạn muốn đăng xuất khỏi hệ thống VIP?')) {
+    if(confirm('Bạn muốn đăng xuất?')) {
         localStorage.removeItem('sammx_user');
-        currentUser = null; renderHeader();
+        currentUser = null; 
+        renderHeader();
+        render(); // Khóa lại các nút tải
     }
 }
 
 window.openAuth = function() {
     isRegisterMode = false; 
     document.getElementById('authStep1').style.display = 'block';
-    document.getElementById('authStep2').style.display = 'none';
     updateAuthForm();
     document.getElementById('authModal').classList.add('show');
 }
@@ -445,15 +438,10 @@ window.handleAuth = async function() {
         if(!username) return alert('Vui lòng nhập Tên tài khoản!');
         if (docSnap.exists()) return alert('Email này đã được đăng ký!');
         
-        const otp = Math.floor(100000 + Math.random() * 900000).toString();
-        tempRegData = { email, pwd, username, otp };
-
-        document.getElementById('authStep1').style.display = 'none';
-        document.getElementById('authStep2').style.display = 'block';
-        document.getElementById('otpDisplay').textContent = otp;
-        document.getElementById('otpInput').value = '';
-        document.getElementById('otpInput').focus();
-        
+        // Đăng ký trực tiếp (không cần OTP)
+        await setDoc(docRef, { username: username, password: pwd, history: [], notifications: [] });
+        alert('Đăng ký thành công! Hãy đăng nhập.');
+        toggleAuthMode();
     } else {
         if (!docSnap.exists() || docSnap.data().password !== pwd) return alert('Sai email hoặc mật khẩu!');
         
@@ -461,27 +449,8 @@ window.handleAuth = async function() {
         localStorage.setItem('sammx_user', JSON.stringify(currentUser));
         document.getElementById('authModal').classList.remove('show');
         renderHeader();
+        render(); // Cập nhật lại nút tải thành công
     }
-}
-
-window.verifyOTP = async function() {
-    const inputOtp = document.getElementById('otpInput').value.trim();
-    if(inputOtp !== tempRegData.otp) return alert('Mã OTP không chính xác!');
-
-    const btn = document.getElementById('verifyOtpBtn');
-    btn.disabled = true; btn.textContent = 'Đang kích hoạt...';
-
-    try {
-        await setDoc(doc(db, "users", tempRegData.email), { 
-            username: tempRegData.username, password: tempRegData.pwd, history: [], notifications: [] 
-        });
-        alert('Kích hoạt thành công! Hãy đăng nhập.');
-        tempRegData = null;
-        document.getElementById('authStep2').style.display = 'none';
-        document.getElementById('authStep1').style.display = 'block';
-        toggleAuthMode();
-    } catch (err) { alert('Lỗi: ' + err.message); } 
-    finally { btn.disabled = false; btn.textContent = 'Xác Minh Ngay'; }
 }
 
 // --- MAIL ---
@@ -531,22 +500,30 @@ window.switchMailTab = function(tabName, btn) {
     }
 }
 
-// --- DOWNLOAD ---
+// --- TẢI FILE (BẮT BUỘC ĐĂNG NHẬP) ---
 window.downloadFile = async function(id) {
+    // 1. Kiểm tra đăng nhập
+    if (!currentUser) {
+        alert('Vui lòng đăng nhập để tải file!');
+        openAuth(); // Mở bảng đăng nhập
+        return;
+    }
+
+    // 2. Nếu đã đăng nhập thì cho tải
     const file = allFiles.find(f => f.id === id);
     if (!file) return;
+    
     window.open(file.link, '_blank');
 
-    if (currentUser) {
-        const docRef = doc(db, "users", currentUser.email);
-        const docSnap = await getDoc(docRef);
-        if (docSnap.exists()) {
-            const userData = docSnap.data();
-            const history = userData.history || [];
-            history.push({ title: file.title, link: file.link, date: new Date().toLocaleString('vi-VN') });
-            if(history.length > 30) history.shift();
-            await setDoc(docRef, { ...userData, history: history }, { merge: true });
-        }
+    // 3. Lưu lịch sử
+    const docRef = doc(db, "users", currentUser.email);
+    const docSnap = await getDoc(docRef);
+    if (docSnap.exists()) {
+        const userData = docSnap.data();
+        const history = userData.history || [];
+        history.push({ title: file.title, link: file.link, date: new Date().toLocaleString('vi-VN') });
+        if(history.length > 30) history.shift();
+        await setDoc(docRef, { ...userData, history: history }, { merge: true });
     }
 }
 
@@ -555,11 +532,15 @@ window.expandImage = function(src) {
     document.getElementById('imageModal').classList.add('show');
 }
 
-// --- 3D TILT EFFECT (VANILLA JS) ---
+// --- 3D TILT EFFECT ---
 function applyTilt() {
     const cards = document.querySelectorAll('.product-card');
     cards.forEach(card => {
-        card.addEventListener('mousemove', e => {
+        // Xóa event cũ để tránh bị nhân đôi
+        card.onmousemove = null;
+        card.onmouseleave = null;
+        
+        card.onmousemove = e => {
             const rect = card.getBoundingClientRect();
             const x = e.clientX - rect.left;
             const y = e.clientY - rect.top;
@@ -568,10 +549,10 @@ function applyTilt() {
             const rotateX = ((y - centerY) / centerY) * -10;
             const rotateY = ((x - centerX) / centerX) * 10;
             card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
-        });
-        card.addEventListener('mouseleave', () => {
+        };
+        card.onmouseleave = () => {
             card.style.transform = `perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)`;
-        });
+        };
     });
 }
 
@@ -589,6 +570,11 @@ function render() {
 
     grid.innerHTML = '';
     filtered.forEach(f => {
+        // Kiểm tra xem đã đăng nhập chưa để hiện nút phù hợp
+        const isLocked = !currentUser;
+        const btnClass = isLocked ? 'btn-download locked' : 'btn-download';
+        const btnText = isLocked ? '🔒 Đăng Nhập Để Tải' : '📥 TẢI XUỐNG NGAY';
+
         const card = document.createElement('div');
         card.className = 'product-card';
         card.innerHTML = `
@@ -598,12 +584,12 @@ function render() {
             <div class="card-body">
                 <h3>${f.title}</h3>
                 <p>${f.desc || 'Không có mô tả.'}</p>
-                <button class="btn-download" onclick="downloadFile('${f.id}')">📥 TẢI XUỐNG NGAY</button>
+                <button class="${btnClass}" onclick="downloadFile('${f.id}')">${btnText}</button>
             </div>
         `;
         grid.appendChild(card);
     });
-    applyTilt(); // Kích hoạt hiệu ứng 3D
+    applyTilt();
 }
 
 let searchDebounce;
