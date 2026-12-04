@@ -14,6 +14,7 @@
         --purple: #9d4edd; 
         --cyan: #00f5d4; 
         --pink: #ff006e; 
+        --gold: #ffb703;
         --text: #ffffff; 
         --muted: #a0a0b0; 
     }
@@ -28,16 +29,12 @@
         background-attachment: fixed;
         animation: bgPulse 10s infinite alternate;
     }
-    @keyframes bgPulse {
-        0% { filter: brightness(0.8); }
-        100% { filter: brightness(1.2); }
-    }
+    @keyframes bgPulse { 0% { filter: brightness(0.8); } 100% { filter: brightness(1.2); } }
 
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: var(--bg); }
     ::-webkit-scrollbar-thumb { background: linear-gradient(var(--cyan), var(--purple)); border-radius: 10px; }
 
-    /* MÀN HÌNH XOAY NGANG */
     #rotate-device {
         display: none; position: fixed; inset: 0; z-index: 99999; background: var(--bg);
         flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px;
@@ -50,7 +47,6 @@
         #rotate-device { display: flex; } header, main { display: none !important; }
     }
 
-    /* HEADER KÍNH LỎNG */
     header { 
         position: fixed; top: 0; width: 100%; z-index: 999;
         background: rgba(5, 5, 10, 0.4); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
@@ -78,7 +74,6 @@
     
     .header-actions { display: flex; align-items: center; gap: 12px; }
     
-    /* AVATAR */
     .user-card { 
         display: flex; align-items: center; gap: 10px; background: var(--glass); 
         border: 1px solid var(--glass-border); padding: 5px 15px 5px 5px; border-radius: 40px; 
@@ -86,10 +81,7 @@
     }
     .user-card:hover { border-color: var(--cyan); box-shadow: 0 0 20px rgba(0,245,212,0.3); transform: translateY(-2px); }
     
-    .avatar-img { 
-        width: 36px; height: 36px; border-radius: 50%; object-fit: cover; 
-        border: 2px solid var(--purple); box-shadow: 0 0 10px var(--purple);
-    }
+    .avatar-img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid var(--purple); box-shadow: 0 0 10px var(--purple); }
     .user-name { font-size: 14px; font-weight: 700; color: #fff; }
     
     .btn-glass { 
@@ -99,7 +91,6 @@
     }
     .btn-glass:hover { background: rgba(255,255,255,0.15); border-color: #fff; box-shadow: 0 0 15px rgba(255,255,255,0.2); }
 
-    /* SIDEBAR */
     .sidebar { 
         position: fixed; top: 0; left: -320px; width: 300px; height: 100vh; 
         background: rgba(10, 10, 18, 0.95); backdrop-filter: blur(30px); 
@@ -119,11 +110,12 @@
     }
     .menu-item:hover { background: rgba(157,78,221,.15); border-color: rgba(157,78,221,.3); transform: translateX(5px); box-shadow: 0 5px 15px rgba(157,78,221,.1); }
     .menu-item i { font-size: 20px; color: var(--cyan); }
+    .menu-item.highlight { background: linear-gradient(90deg, rgba(255,183,3,.15), rgba(255,0,110,.15)); border-color: rgba(255,183,3,.4); }
+    .menu-item.highlight:hover { background: linear-gradient(90deg, rgba(255,183,3,.25), rgba(255,0,110,.25)); box-shadow: 0 5px 20px rgba(255,183,3,.2); }
     
     .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(5px); z-index: 1000; opacity: 0; pointer-events: none; transition: 0.4s; }
     .overlay.show { opacity: 1; pointer-events: auto; }
 
-    /* MAIN & HERO */
     main { max-width: 1400px; margin: 0 auto; padding: 130px 20px 60px; }
     .hero { text-align: center; margin-bottom: 60px; }
     .hero h1 { 
@@ -146,7 +138,21 @@
     .zalo-vip:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,104,255,.3); border-color: var(--cyan); }
     .zalo-icon { width: 24px; height: 24px; background: #fff; color: #0068ff; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-family: 'Orbitron'; }
 
-    /* SEARCH */
+    /* TABS */
+    .tabs-wrap { display: flex; justify-content: center; gap: 10px; margin-bottom: 40px; flex-wrap: wrap; }
+    .tab-main { 
+        background: var(--glass); border: 1px solid var(--glass-border); color: var(--muted); 
+        padding: 12px 28px; border-radius: 50px; font-weight: 700; font-size: 14px; cursor: pointer; 
+        transition: 0.3s; font-family: inherit; backdrop-filter: blur(10px);
+        display: flex; align-items: center; gap: 8px;
+    }
+    .tab-main:hover { border-color: var(--cyan); color: #fff; }
+    .tab-main.active { 
+        background: linear-gradient(135deg, var(--purple), var(--pink)); 
+        color: #fff; border-color: transparent; box-shadow: 0 10px 25px rgba(157,78,221,.4);
+    }
+    .tab-main.store.active { background: linear-gradient(135deg, var(--gold), var(--pink)); box-shadow: 0 10px 25px rgba(255,183,3,.4); }
+
     .search-wrap { max-width: 600px; margin: 0 auto 50px; position: relative; }
     .search-wrap input { 
         width: 100%; padding: 18px 25px 18px 55px; background: var(--glass); backdrop-filter: blur(20px); 
@@ -155,7 +161,7 @@
     .search-wrap input:focus { border-color: var(--cyan); box-shadow: 0 0 25px rgba(0,245,212,.2); background: rgba(20,20,30,0.8); }
     .search-icon { position: absolute; left: 22px; top: 50%; transform: translateY(-50%); color: var(--cyan); font-size: 18px; }
 
-    /* PRODUCT GRID KÍNH LỎNG */
+    /* PRODUCT GRID */
     .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; }
     .product-card { 
         background: var(--glass); backdrop-filter: blur(20px); border-radius: 24px; overflow: hidden; 
@@ -164,17 +170,29 @@
         position: relative;
     }
     .product-card:hover { box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 40px rgba(157,78,221,0.2); }
+    .product-card.store-card:hover { box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 40px rgba(255,183,3,0.3); }
     .product-card::after { 
         content: ''; position: absolute; inset: 0; border-radius: 24px; padding: 2px; 
         background: linear-gradient(135deg, var(--cyan), var(--purple), var(--pink)); 
         -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; 
         opacity: 0; transition: opacity 0.4s; pointer-events: none; 
     }
+    .product-card.store-card::after {
+        background: linear-gradient(135deg, var(--gold), var(--pink), var(--purple));
+    }
     .product-card:hover::after { opacity: 1; }
     
-    .img-box { width: 100%; height: 200px; background: rgba(0,0,0,0.5); overflow: hidden; cursor: zoom-in; }
+    .img-box { width: 100%; height: 200px; background: rgba(0,0,0,0.5); overflow: hidden; cursor: zoom-in; position: relative; }
     .product-card .cover { width: 100%; height: 100%; object-fit: contain; padding: 10px; transition: transform 0.5s; }
     .product-card:hover .cover { transform: scale(1.1) translateZ(20px); }
+    
+    .price-badge {
+        position: absolute; top: 12px; right: 12px; 
+        background: linear-gradient(135deg, var(--gold), var(--pink));
+        color: #000; font-weight: 900; font-size: 14px; padding: 6px 14px; border-radius: 20px;
+        box-shadow: 0 5px 15px rgba(255,183,3,.4); z-index: 2;
+        font-family: 'Orbitron', sans-serif;
+    }
     
     .card-body { padding: 20px; display: flex; flex-direction: column; flex: 1; transform: translateZ(30px); }
     .product-card h3 { font-size: 18px; color: #fff; margin-bottom: 10px; font-weight: 700; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
@@ -193,6 +211,17 @@
     .btn-download.locked { border-color: rgba(255,0,110,0.4); color: var(--pink); background: rgba(255,0,110,0.05); }
     .btn-download.locked::before { background: var(--pink); }
     .btn-download.locked:hover { color: #fff; box-shadow: 0 0 20px rgba(255,0,110,.5); border-color: var(--pink); }
+
+    /* STORE BUTTON */
+    .btn-buy {
+        width: 100%; padding: 14px; 
+        background: linear-gradient(135deg, var(--gold), var(--pink)); 
+        color: #000; border: none; border-radius: 12px; 
+        font-weight: 900; font-size: 14px; font-family: inherit; cursor: pointer; 
+        transition: 0.3s; display: flex; justify-content: center; align-items: center; gap: 8px; 
+        box-shadow: 0 10px 25px rgba(255,183,3,.3);
+    }
+    .btn-buy:hover { transform: translateY(-2px); box-shadow: 0 15px 35px rgba(255,183,3,.5); }
 
     /* MODALS */
     .modal { 
@@ -257,7 +286,6 @@
     .switch-form a { color: var(--pink); cursor: pointer; font-weight: 800; text-decoration: none; transition: 0.3s; text-shadow: 0 0 10px rgba(255,0,110,0.3); }
     .switch-form a:hover { text-shadow: 0 0 20px rgba(255,0,110,0.8); }
 
-    /* MAIL TABS */
     .mail-tabs { display: flex; gap: 10px; margin-bottom: 20px; background: rgba(0,0,0,0.5); padding: 5px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); }
     .tab-btn { flex: 1; background: none; border: none; color: var(--muted); font-family: inherit; font-weight: 700; font-size: 13px; cursor: pointer; padding: 10px; border-radius: 8px; transition: 0.3s; }
     .tab-btn.active { color: #fff; background: rgba(255,255,255,0.1); box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
@@ -272,7 +300,6 @@
     .btn-redownload { background: rgba(255,255,255,0.05); border: 1px solid var(--cyan); color: var(--cyan); padding: 6px 12px; border-radius: 6px; text-decoration: none; font-size: 11px; font-weight: 800; transition: 0.3s; }
     .btn-redownload:hover { background: var(--cyan); color: #000; }
 
-    /* PROFILE & DONATE */
     .profile-header { text-align: center; margin-bottom: 20px; }
     .profile-avatar { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid var(--purple); margin: 0 auto 10px; box-shadow: 0 0 25px var(--purple); }
     .profile-name { font-family: 'Orbitron', sans-serif; font-size: 20px; color: #fff; }
@@ -285,7 +312,6 @@
     .btn-edit { background: rgba(0,245,212,.1); border: 1px solid var(--cyan); color: var(--cyan); padding: 8px 15px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; width: 100%; margin-top: 10px; transition: 0.3s; }
     .btn-edit:hover { background: var(--cyan); color: #000; }
 
-    /* DONATE */
     .amount-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
     .amount-btn { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 12px; border-radius: 10px; font-weight: 700; cursor: pointer; transition: 0.3s; font-family: inherit; font-size: 14px; }
     .amount-btn:hover { background: rgba(157,78,221,0.2); border-color: var(--purple); }
@@ -296,7 +322,6 @@
     .qr-text { color: #000; font-weight: 800; margin-top: 10px; font-size: 16px; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* LOADING & EMPTY */
     .loading { text-align: center; color: var(--cyan); padding: 60px; font-family: 'Orbitron', sans-serif; font-weight: 700; letter-spacing: 2px; animation: pulse 1.5s infinite; }
     @keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
     .empty { text-align: center; color: var(--muted); padding: 30px; font-size: 14px; }
@@ -304,7 +329,17 @@
     .image-modal { max-width: 95vw; max-height: 90vh; border-radius: 16px; object-fit: contain; box-shadow: 0 0 80px rgba(0,245,212,.2); animation: zoomIn 0.3s; }
     @keyframes zoomIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
-    /* MOBILE LANDSCAPE */
+    /* PURCHASE MODAL */
+    .purchase-info { background: rgba(255,183,3,.05); border: 1px solid rgba(255,183,3,.3); border-radius: 12px; padding: 15px; margin-bottom: 20px; }
+    .purchase-info h4 { color: var(--gold); margin-bottom: 8px; font-size: 15px; }
+    .purchase-info p { color: #ccc; font-size: 13px; line-height: 1.5; margin-bottom: 5px; }
+    .purchase-info .price-big { font-family: 'Orbitron'; font-size: 22px; color: var(--gold); margin: 10px 0; text-align: center; }
+    
+    .payment-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px; }
+    .payment-opt { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 12px; border-radius: 10px; font-weight: 700; cursor: pointer; transition: 0.3s; font-family: inherit; font-size: 13px; }
+    .payment-opt:hover { border-color: var(--gold); }
+    .payment-opt.active { background: linear-gradient(135deg, var(--gold), var(--pink)); color: #000; border-color: transparent; }
+
     @media(max-width: 900px) and (orientation: landscape) {
         .hero h1 { font-size: 32px; } 
         .modal-content { padding: 20px; max-width: 90%; max-height: 90vh; overflow-y: auto; }
@@ -318,14 +353,12 @@
 </head>
 <body>
 
-<!-- MÀN HÌNH YÊU CẦU XOAY NGANG -->
 <div id="rotate-device">
     <div class="icon">📱</div>
     <h2>VUI LÒNG XOAY NGANG</h2>
     <p>Để có trải nghiệm xem Shop tốt nhất, bạn hãy xoay ngang điện thoại của mình.</p>
 </div>
 
-<!-- NHẠC NỀN (ẨN) -->
 <audio id="bgMusic" loop>
     <source src="https://files.catbox.moe/omdok5.mp3" type="audio/mpeg">
 </audio>
@@ -338,7 +371,6 @@
     </div>
 </header>
 
-<!-- SIDEBAR MENU -->
 <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
 <div class="sidebar" id="sidebar">
     <div class="sidebar-header">
@@ -346,8 +378,11 @@
         <div class="close-sidebar" onclick="toggleSidebar()">✕</div>
     </div>
     
-    <div class="menu-item" onclick="toggleSidebar(); window.scrollTo({top:0, behavior:'smooth'})">
-        <span>🏠</span> Trang Chủ
+    <div class="menu-item" onclick="toggleSidebar(); switchMainTab('mod'); window.scrollTo({top:0, behavior:'smooth'})">
+        <span>🏠</span> Trang Chủ (Mod Free)
+    </div>
+    <div class="menu-item highlight" onclick="toggleSidebar(); switchMainTab('store'); window.scrollTo({top:0, behavior:'smooth'})">
+        <span>🛒</span> Cửa Hàng VIP
     </div>
     <div class="menu-item" onclick="toggleSidebar(); openProfile()">
         <span>👤</span> Tài Khoản
@@ -369,45 +404,53 @@
         </a>
     </div>
 
+    <!-- TABS -->
+    <div class="tabs-wrap">
+        <button class="tab-main active" id="tabMod" onclick="switchMainTab('mod')">
+            <i class="fas fa-gift"></i> MOD MIỄN PHÍ
+        </button>
+        <button class="tab-main store" id="tabStore" onclick="switchMainTab('store')">
+            <i class="fas fa-crown"></i> CỬA HÀNG VIP
+        </button>
+    </div>
+
     <div class="search-wrap">
         <span class="search-icon">🔍</span>
-        <input type="text" id="searchInput" placeholder="Tìm kiếm mod VIP...">
+        <input type="text" id="searchInput" placeholder="Tìm kiếm...">
     </div>
 
     <div class="loading" id="loading">[ ĐANG TẢI HỆ THỐNG... ]</div>
     <div class="product-grid" id="productGrid"></div>
 </main>
 
-<!-- MODAL AUTH -->
+<!-- AUTH MODAL -->
 <div class="modal" id="authModal">
     <div class="modal-content">
         <button class="close-btn" onclick="document.getElementById('authModal').classList.remove('show')">✕</button>
-        <div id="authStep1">
-            <h2 id="authTitle">ĐĂNG NHẬP</h2>
-            <div class="form-group" id="usernameGroup" style="display:none;">
-                <label>Tên tài khoản</label>
-                <i class="fas fa-user input-icon"></i>
-                <input type="text" id="authUsername" placeholder="VD: sammmodz">
-            </div>
-            <div class="form-group">
-                <label>Email (Bắt buộc @gmail.com)</label>
-                <i class="fas fa-envelope input-icon"></i>
-                <input type="email" id="authEmail" placeholder="email@gmail.com">
-            </div>
-            <div class="form-group">
-                <label>Mật khẩu</label>
-                <i class="fas fa-lock input-icon"></i>
-                <input type="password" id="authPassword" placeholder="••••••••">
-            </div>
-            <button class="btn-submit" id="authSubmitBtn" onclick="handleAuth()">Đăng Nhập</button>
-            <div class="switch-form">
-                <span id="authSwitchText">Chưa có tài khoản?</span> <a onclick="toggleAuthMode()" id="authSwitchBtn">Đăng ký ngay</a>
-            </div>
+        <h2 id="authTitle">ĐĂNG NHẬP</h2>
+        <div class="form-group" id="usernameGroup" style="display:none;">
+            <label>Tên tài khoản</label>
+            <i class="fas fa-user input-icon"></i>
+            <input type="text" id="authUsername" placeholder="VD: sammmodz">
+        </div>
+        <div class="form-group">
+            <label>Email (Bắt buộc @gmail.com)</label>
+            <i class="fas fa-envelope input-icon"></i>
+            <input type="email" id="authEmail" placeholder="email@gmail.com">
+        </div>
+        <div class="form-group">
+            <label>Mật khẩu</label>
+            <i class="fas fa-lock input-icon"></i>
+            <input type="password" id="authPassword" placeholder="••••••••">
+        </div>
+        <button class="btn-submit" id="authSubmitBtn" onclick="handleAuth()">Đăng Nhập</button>
+        <div class="switch-form">
+            <span id="authSwitchText">Chưa có tài khoản?</span> <a onclick="toggleAuthMode()" id="authSwitchBtn">Đăng ký ngay</a>
         </div>
     </div>
 </div>
 
-<!-- MODAL PROFILE -->
+<!-- PROFILE MODAL -->
 <div class="modal" id="profileModal">
     <div class="modal-content">
         <button class="close-btn" onclick="document.getElementById('profileModal').classList.remove('show')">✕</button>
@@ -416,25 +459,16 @@
             <h2 class="profile-name" id="profName">Tên User</h2>
         </div>
         <div class="info-list">
-            <div class="info-row">
-                <span>Email</span>
-                <span id="profEmail">...</span>
-            </div>
-            <div class="info-row">
-                <span>Mật khẩu</span>
-                <span>••••••••</span>
-            </div>
-            <div class="info-row">
-                <span>Trạng thái</span>
-                <span style="color: var(--cyan);">VIP Member</span>
-            </div>
+            <div class="info-row"><span>Email</span><span id="profEmail">...</span></div>
+            <div class="info-row"><span>Mật khẩu</span><span>••••••••</span></div>
+            <div class="info-row"><span>Trạng thái</span><span style="color: var(--cyan);">VIP Member</span></div>
         </div>
         <button class="btn-edit" onclick="openChangePass()">🔒 Đổi Mật Khẩu</button>
         <button class="btn-submit" onclick="logout()" style="background: #ff006e; margin-top: 15px; box-shadow: 0 10px 20px rgba(255,0,110,.3);">Đăng Xuất</button>
     </div>
 </div>
 
-<!-- MODAL ĐỔI MẬT KHẨU -->
+<!-- CHANGE PASS MODAL -->
 <div class="modal" id="changePassModal">
     <div class="modal-content">
         <button class="close-btn" onclick="document.getElementById('changePassModal').classList.remove('show')">✕</button>
@@ -453,13 +487,12 @@
     </div>
 </div>
 
-<!-- MODAL DONATE -->
+<!-- DONATE MODAL -->
 <div class="modal" id="donateModal">
     <div class="modal-content">
         <button class="close-btn" onclick="document.getElementById('donateModal').classList.remove('show')">✕</button>
         <h2>💖 ỦNG HỘ SHOP</h2>
         <p style="text-align:center; font-size:13px; color:var(--muted); margin-bottom:20px;">Chọn mệnh giá để nhận mã QR thanh toán</p>
-        
         <div class="amount-grid">
             <button class="amount-btn" onclick="selectAmount(this, '10000')">10.000đ</button>
             <button class="amount-btn" onclick="selectAmount(this, '20000')">20.000đ</button>
@@ -468,7 +501,6 @@
             <button class="amount-btn" onclick="selectAmount(this, '200000')">200.000đ</button>
             <button class="amount-btn" onclick="selectAmount(this, '500000')">500.000đ</button>
         </div>
-
         <div class="qr-box" id="qrBox">
             <img id="qrImage" src="" alt="QR Code">
             <div class="qr-text" id="qrText">Quét mã để ủng hộ</div>
@@ -476,7 +508,7 @@
     </div>
 </div>
 
-<!-- MODAL MAIL -->
+<!-- MAIL MODAL -->
 <div class="modal" id="mailModal">
     <div class="modal-content">
         <button class="close-btn" onclick="document.getElementById('mailModal').classList.remove('show')">✕</button>
@@ -489,7 +521,16 @@
     </div>
 </div>
 
-<!-- MODAL IMAGE -->
+<!-- PURCHASE MODAL -->
+<div class="modal" id="purchaseModal">
+    <div class="modal-content">
+        <button class="close-btn" onclick="document.getElementById('purchaseModal').classList.remove('show')">✕</button>
+        <h2>🛒 MUA HÀNG</h2>
+        <div id="purchaseContent"></div>
+    </div>
+</div>
+
+<!-- IMAGE MODAL -->
 <div class="modal" id="imageModal" style="background:rgba(0,0,0,0.95);">
     <button class="close-btn" style="top:20px; right:30px; font-size:24px; color:#fff;" onclick="document.getElementById('imageModal').classList.remove('show')">✕</button>
     <img class="image-modal" id="expandedImage" src="">
@@ -510,18 +551,18 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
-const filesCol = collection(db, 'files');
+const modsCol = collection(db, 'files');
+const storeCol = collection(db, 'store');
 const grid = document.getElementById('productGrid');
 const loading = document.getElementById('loading');
 const searchInput = document.getElementById('searchInput');
 const headerActions = document.getElementById('headerActions');
 
-let allFiles = [], keyword = '', isRegisterMode = false, currentUser = null;
+let allMods = [], allStore = [], keyword = '', isRegisterMode = false, currentUser = null, currentTab = 'mod';
 
-// --- NHẠC NỀN ---
+// NHẠC NỀN
 const bgMusic = document.getElementById('bgMusic');
 let musicStarted = false;
-
 document.body.addEventListener('click', function initMusic() {
     if (!musicStarted) {
         bgMusic.volume = 0.5; 
@@ -529,15 +570,21 @@ document.body.addEventListener('click', function initMusic() {
     }
 }, { once: true });
 
-// SIDEBAR
 window.toggleSidebar = function() {
-    const sb = document.getElementById('sidebar');
-    const ov = document.getElementById('overlay');
-    sb.classList.toggle('show');
-    ov.classList.toggle('show');
+    document.getElementById('sidebar').classList.toggle('show');
+    document.getElementById('overlay').classList.toggle('show');
 }
 
-// --- AUTH SYSTEM ---
+// TABS
+window.switchMainTab = function(tab) {
+    currentTab = tab;
+    keyword = ''; searchInput.value = '';
+    document.getElementById('tabMod').classList.toggle('active', tab === 'mod');
+    document.getElementById('tabStore').classList.toggle('active', tab === 'store');
+    render();
+}
+
+// AUTH
 function loadSession() {
     const userStr = localStorage.getItem('sammx_user');
     if(userStr) currentUser = JSON.parse(userStr);
@@ -576,10 +623,8 @@ window.changePassword = async function() {
     const oldP = document.getElementById('oldPass').value;
     const newP = document.getElementById('newPass').value;
     if(!oldP || !newP) return alert('Vui lòng nhập đủ thông tin!');
-    
     const docRef = doc(db, "users", currentUser.email);
     const docSnap = await getDoc(docRef);
-    
     if(docSnap.exists() && docSnap.data().password === oldP) {
         await setDoc(docRef, { ...docSnap.data(), password: newP }, { merge: true });
         alert('Đổi mật khẩu thành công!');
@@ -630,18 +675,15 @@ window.handleAuth = async function() {
     if (isRegisterMode) {
         if(!username) return alert('Vui lòng nhập Tên tài khoản!');
         if (docSnap.exists()) return alert('Email này đã được đăng ký!');
-        
-        await setDoc(docRef, { username: username, password: pwd, history: [], notifications: [] });
+        await setDoc(docRef, { username: username, password: pwd, history: [], notifications: [], purchased: [] });
         alert('Đăng ký thành công! Hãy đăng nhập.');
         toggleAuthMode();
     } else {
         if (!docSnap.exists() || docSnap.data().password !== pwd) return alert('Sai email hoặc mật khẩu!');
-        
         currentUser = { email: email, username: docSnap.data().username };
         localStorage.setItem('sammx_user', JSON.stringify(currentUser));
         document.getElementById('authModal').classList.remove('show');
         renderHeader(); render();
-
         setTimeout(() => {
             alert(`Chào mừng ${currentUser.username} đến với SAMM X MODZ!\n\n- Shop chuyên cung cấp Mod Game VIP.\n- Hỗ trợ 24/7 qua Zalo.\n- Chúc bạn có những trải nghiệm tuyệt vời!`);
         }, 500);
@@ -658,18 +700,14 @@ window.openDonate = function() {
 window.selectAmount = function(btn, amount) {
     document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    
     const qrBox = document.getElementById('qrBox');
     const img = document.getElementById('qrImage');
     const text = document.getElementById('qrText');
-    
-    const bankId = 'mbbank'; 
-    const accountNo = '2333612345555'; 
-    const accountName = 'SAMM X MODZ'; 
+    const bankId = 'mbbank';
+    const accountNo = '2333612345555';
+    const accountName = 'SAMM X MODZ';
     const memo = 'UNG HO SHOP';
-    
     const qrUrl = `https://img.vietqr.io/image/${bankId}-${accountNo}-compact2.png?amount=${amount}&addInfo=${encodeURIComponent(memo)}&accountName=${encodeURIComponent(accountName)}`;
-    
     img.src = qrUrl;
     text.textContent = `Quét mã để ủng hộ ${parseInt(amount).toLocaleString('vi-VN')}đ`;
     qrBox.style.display = 'block';
@@ -682,7 +720,6 @@ window.openMail = async function() {
     if(!currentUser) return openAuth();
     document.getElementById('mailModal').classList.add('show');
     switchMailTab('history', document.querySelector('.mail-tabs .tab-btn'));
-    
     const docRef = doc(db, "users", currentUser.email);
     const docSnap = await getDoc(docRef);
     if (docSnap.exists()) {
@@ -695,47 +732,35 @@ window.openMail = async function() {
 window.switchMailTab = function(tabName, btn) {
     document.querySelectorAll('.mail-tabs .tab-btn').forEach(b => b.classList.remove('active'));
     if(btn) btn.classList.add('active');
-
     const list = document.getElementById('historyList');
     list.innerHTML = '';
-
     if (tabName === 'history') {
         if(currentMailData.history.length === 0) list.innerHTML = '<div class="empty">Chưa có lịch sử tải file.</div>';
         else {
             [...currentMailData.history].reverse().forEach(item => {
-                list.innerHTML += `
-                    <div class="history-item">
-                        <div><h4>${item.title}</h4><small>${item.date}</small></div>
-                        <a href="${item.link}" target="_blank" class="btn-redownload">Tải lại</a>
-                    </div>`;
+                list.innerHTML += `<div class="history-item"><div><h4>${item.title}</h4><small>${item.date}</small></div><a href="${item.link}" target="_blank" class="btn-redownload">Tải lại</a></div>`;
             });
         }
     } else {
         if(currentMailData.notifications.length === 0) list.innerHTML = '<div class="empty">Hòm thư trống.</div>';
         else {
             [...currentMailData.notifications].reverse().forEach(item => {
-                list.innerHTML += `
-                    <div class="history-item" style="border-left: 3px solid var(--pink); background:rgba(255,0,110,.05);">
-                        <div><h4 style="color:var(--pink);">${item.title}</h4><p style="font-size:13px; margin:5px 0; color:#ccc; line-height:1.5;">${item.content}</p><small>${item.date}</small></div>
-                    </div>`;
+                list.innerHTML += `<div class="history-item" style="border-left: 3px solid var(--pink); background:rgba(255,0,110,.05);"><div><h4 style="color:var(--pink);">${item.title}</h4><p style="font-size:13px; margin:5px 0; color:#ccc; line-height:1.5;">${item.content}</p><small>${item.date}</small></div></div>`;
             });
         }
     }
 }
 
-// DOWNLOAD FILE
+// DOWNLOAD FILE (FREE)
 window.downloadFile = async function(id) {
     if (!currentUser) {
         alert('Vui lòng đăng nhập để tải file!');
         openAuth();
         return;
     }
-
-    const file = allFiles.find(f => f.id === id);
+    const file = allMods.find(f => f.id === id);
     if (!file) return;
-    
     window.open(file.link, '_blank');
-
     const docRef = doc(db, "users", currentUser.email);
     const docSnap = await getDoc(docRef);
     if (docSnap.exists()) {
@@ -747,15 +772,62 @@ window.downloadFile = async function(id) {
     }
 }
 
+// PURCHASE (STORE)
+window.buyProduct = function(id) {
+    if (!currentUser) {
+        alert('Vui lòng đăng nhập để mua hàng!');
+        openAuth();
+        return;
+    }
+    const product = allStore.find(f => f.id === id);
+    if (!product) return;
+    
+    const priceFormatted = parseInt(product.price).toLocaleString('vi-VN');
+    const content = document.getElementById('purchaseContent');
+    
+    content.innerHTML = `
+        <div class="purchase-info">
+            <h4>📦 ${product.title}</h4>
+            <p>${product.desc || 'Không có mô tả'}</p>
+            <div class="price-big">${priceFormatted}đ</div>
+        </div>
+        <p style="color:var(--muted); font-size:13px; margin-bottom:10px;">Chọn phương thức thanh toán:</p>
+        <div class="payment-options">
+            <button class="payment-opt active" onclick="selectPayment(this, 'QR')">💳 QR Ngân Hàng</button>
+            <button class="payment-opt" onclick="selectPayment(this, 'Zalo')">💬 Qua Zalo</button>
+        </div>
+        <div id="qrPaymentBox">
+            <div style="text-align:center; background:#fff; padding:15px; border-radius:12px; margin:15px 0;">
+                <img src="https://img.vietqr.io/image/mbbank-2333612345555-compact2.png?amount=${product.price}&addInfo=${encodeURIComponent('MUA ' + product.title)}&accountName=${encodeURIComponent('SAMM X MODZ')}" style="width:100%; max-width:240px; border-radius:8px;">
+                <p style="color:#000; font-weight:800; margin-top:10px;">Quét mã để thanh toán ${priceFormatted}đ</p>
+            </div>
+            <p style="color:var(--gold); font-size:12px; text-align:center; margin-bottom:15px;">⚠️ Sau khi chuyển khoản, nhắn Zalo để nhận file!</p>
+        </div>
+        <a href="https://zalo.me/g/nxswceolkntwqxg8czj0" target="_blank" class="btn-submit" style="display:block; text-align:center; text-decoration:none; background: linear-gradient(135deg, #0068ff, #00ccff);">💬 Liên Hệ Zalo Nhận File</a>
+    `;
+    
+    document.getElementById('purchaseModal').classList.add('show');
+}
+
+window.selectPayment = function(btn, type) {
+    document.querySelectorAll('.payment-opt').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const qrBox = document.getElementById('qrPaymentBox');
+    if (type === 'Zalo') {
+        qrBox.style.display = 'none';
+    } else {
+        qrBox.style.display = 'block';
+    }
+}
+
 window.expandImage = function(src) {
     document.getElementById('expandedImage').src = src;
     document.getElementById('imageModal').classList.add('show');
 }
 
-// 3D TILT EFFECT
+// 3D TILT
 function applyTilt() {
-    const cards = document.querySelectorAll('.product-card');
-    cards.forEach(card => {
+    document.querySelectorAll('.product-card').forEach(card => {
         card.onmousemove = e => {
             const rect = card.getBoundingClientRect();
             const x = e.clientX - rect.left;
@@ -772,34 +844,62 @@ function applyTilt() {
     });
 }
 
-// LOAD DATA
-onSnapshot(query(filesCol, orderBy('createdAt', 'desc')), (snap) => {
-    allFiles = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    render(); loading.style.display = 'none';
-}, (err) => { loading.textContent = '❌ MẤT KẾT NỐI MÁY CHỦ!'; });
+// LOAD DATA - MODS
+onSnapshot(query(modsCol, orderBy('createdAt', 'desc')), (snap) => {
+    allMods = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (currentTab === 'mod') render();
+    loading.style.display = 'none';
+}, (err) => { loading.textContent = '❌ MẤT KẾT NỐI!'; });
+
+// LOAD DATA - STORE
+onSnapshot(query(storeCol, orderBy('createdAt', 'desc')), (snap) => {
+    allStore = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (currentTab === 'store') render();
+    loading.style.display = 'none';
+}, (err) => { console.error(err); });
 
 function render() {
-    const filtered = keyword ? allFiles.filter(f => (f.title || '').toLowerCase().includes(keyword.toLowerCase())) : allFiles;
-    if (!filtered.length) return grid.innerHTML = `<div class="empty">Không tìm thấy mod nào.</div>`;
+    const data = currentTab === 'mod' ? allMods : allStore;
+    const filtered = keyword ? data.filter(f => (f.title || '').toLowerCase().includes(keyword.toLowerCase())) : data;
+    
+    if (!filtered.length) {
+        grid.innerHTML = `<div class="empty">${currentTab === 'mod' ? 'Không có mod nào.' : 'Cửa hàng chưa có sản phẩm.'}</div>`;
+        return;
+    }
 
     grid.innerHTML = '';
     filtered.forEach(f => {
-        const isLocked = !currentUser;
-        const btnClass = isLocked ? 'btn-download locked' : 'btn-download';
-        const btnText = isLocked ? '🔒 Đăng Nhập Để Tải' : '📥 TẢI XUỐNG NGAY';
-
         const card = document.createElement('div');
-        card.className = 'product-card';
-        card.innerHTML = `
-            <div class="img-box" onclick="expandImage('${f.image}')">
-                <img class="cover" src="${f.image}" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22280%22 height=%22220%22><rect fill=%22%23000%22 width=%22280%22 height=%22220%22/><text x=%22140%22 y=%22120%22 fill=%22%23555%22 font-size=%2214%22 text-anchor=%22middle%22>No Image</text></svg>'">
-            </div>
-            <div class="card-body">
-                <h3>${f.title}</h3>
-                <p>${f.desc || 'Không có mô tả.'}</p>
-                <button class="${btnClass}" onclick="downloadFile('${f.id}')">${btnText}</button>
-            </div>
-        `;
+        card.className = 'product-card' + (currentTab === 'store' ? ' store-card' : '');
+        
+        if (currentTab === 'mod') {
+            const isLocked = !currentUser;
+            const btnClass = isLocked ? 'btn-download locked' : 'btn-download';
+            const btnText = isLocked ? '🔒 Đăng Nhập Để Tải' : '📥 TẢI XUỐNG NGAY';
+            card.innerHTML = `
+                <div class="img-box" onclick="expandImage('${f.image}')">
+                    <img class="cover" src="${f.image}" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22280%22 height=%22220%22><rect fill=%22%23000%22 width=%22280%22 height=%22220%22/><text x=%22140%22 y=%22120%22 fill=%22%23555%22 font-size=%2214%22 text-anchor=%22middle%22>No Image</text></svg>'">
+                </div>
+                <div class="card-body">
+                    <h3>${f.title}</h3>
+                    <p>${f.desc || 'Không có mô tả.'}</p>
+                    <button class="${btnClass}" onclick="downloadFile('${f.id}')">${btnText}</button>
+                </div>
+            `;
+        } else {
+            const priceFormatted = parseInt(f.price || 0).toLocaleString('vi-VN');
+            card.innerHTML = `
+                <div class="img-box" onclick="expandImage('${f.image}')">
+                    <div class="price-badge">${priceFormatted}đ</div>
+                    <img class="cover" src="${f.image}" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22280%22 height=%22220%22><rect fill=%22%23000%22 width=%22280%22 height=%22220%22/><text x=%22140%22 y=%22120%22 fill=%22%23555%22 font-size=%2214%22 text-anchor=%22middle%22>No Image</text></svg>'">
+                </div>
+                <div class="card-body">
+                    <h3>${f.title}</h3>
+                    <p>${f.desc || 'Không có mô tả.'}</p>
+                    <button class="btn-buy" onclick="buyProduct('${f.id}')">🛒 MUA NGAY</button>
+                </div>
+            `;
+        }
         grid.appendChild(card);
     });
     applyTilt();
@@ -808,7 +908,10 @@ function render() {
 let searchDebounce;
 searchInput.addEventListener('input', () => {
     clearTimeout(searchDebounce);
-    searchDebounce = setTimeout(() => { keyword = searchInput.value.trim(); render(); }, 250);
+    searchDebounce = setTimeout(() => { 
+        keyword = searchInput.value.trim(); 
+        render(); 
+    }, 250);
 });
 
 loadSession();
