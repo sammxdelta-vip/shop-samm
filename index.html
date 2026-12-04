@@ -30,6 +30,39 @@
     ::-webkit-scrollbar-track { background: var(--bg); }
     ::-webkit-scrollbar-thumb { background: linear-gradient(var(--cyan), var(--purple)); border-radius: 10px; }
 
+    /* =========================================
+       MÀN HÌNH CHẶN XOAY NGANG (DÀNH CHO ĐIỆN THOẠI)
+       ========================================= */
+    #rotate-device {
+        display: none;
+        position: fixed; inset: 0; z-index: 99999;
+        background: var(--bg);
+        flex-direction: column; justify-content: center; align-items: center;
+        text-align: center; padding: 20px;
+        background-image: radial-gradient(circle at 50% 50%, rgba(138,43,226,.2), transparent 60%);
+    }
+    #rotate-device .icon {
+        font-size: 80px; margin-bottom: 20px;
+        animation: rotatePhone 2s ease-in-out infinite;
+    }
+    #rotate-device h2 {
+        font-family: 'Orbitron', sans-serif; color: var(--cyan); font-size: 24px; margin-bottom: 10px;
+        text-shadow: 0 0 15px rgba(0,229,255,.5);
+    }
+    #rotate-device p { color: var(--muted); font-size: 15px; max-width: 300px; line-height: 1.6; }
+    
+    @keyframes rotatePhone {
+        0% { transform: rotate(0deg); }
+        50% { transform: rotate(-90deg); }
+        100% { transform: rotate(-90deg); }
+    }
+
+    /* Chỉ hiển thị màn hình chặn khi là điện thoại (màn hình dọc) */
+    @media (max-width: 900px) and (orientation: portrait) {
+        #rotate-device { display: flex; }
+        header, main, .music-btn { display: none !important; }
+    }
+
     /* HEADER */
     header { 
         position: fixed; top: 0; width: 100%; z-index: 999;
@@ -275,17 +308,26 @@
     .image-modal { max-width: 95vw; max-height: 90vh; border-radius: 16px; object-fit: contain; box-shadow: 0 0 60px rgba(0,229,255,.3); animation: zoomIn 0.3s; }
     @keyframes zoomIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
-    /* MOBILE */
-    @media(max-width: 768px) {
+    /* MOBILE LANDSCAPE */
+    @media(max-width: 900px) and (orientation: landscape) {
         .hero h1 { font-size: 32px; } 
-        .modal-content { padding: 25px 20px; } 
+        .modal-content { padding: 20px; max-width: 90%; max-height: 90vh; overflow-y: auto; }
         .user-name { display: none; } 
-        main { padding-top: 100px; }
+        main { padding-top: 80px; }
         .sidebar { width: 280px; }
+        .product-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+        .img-box { height: 140px; }
     }
 </style>
 </head>
 <body>
+
+<!-- MÀN HÌNH YÊU CẦU XOAY NGANG (Hiện khi dùng điện thoại ở chế độ dọc) -->
+<div id="rotate-device">
+    <div class="icon">📱</div>
+    <h2>VUI LÒNG XOAY NGANG</h2>
+    <p>Để có trải nghiệm xem Shop tốt nhất, bạn hãy xoay ngang điện thoại của mình.</p>
+</div>
 
 <!-- NHẠC NỀN -->
 <audio id="bgMusic" loop>
@@ -608,14 +650,12 @@ window.handleAuth = async function() {
         document.getElementById('authModal').classList.remove('show');
         renderHeader(); render();
 
-        // TỰ ĐỘNG PHÁT NHẠC KHI ĐĂNG NHẬP THÀNH CÔNG
         bgMusic.play().then(() => {
             isMusicPlaying = true;
             musicBtn.classList.add('playing');
             musicBtn.style.color = 'var(--cyan)';
         }).catch(e => console.log("Trình duyệt chặn autoplay: ", e));
 
-        // THÔNG BÁO CHÀO MỪNG
         setTimeout(() => {
             alert(`Chào mừng ${currentUser.username} đến với SAMM X MODZ!\n\n- Shop chuyên cung cấp Mod Game VIP.\n- Hỗ trợ 24/7 qua Zalo.\n- Chúc bạn có những trải nghiệm tuyệt vời!`);
         }, 500);
@@ -638,8 +678,8 @@ window.selectAmount = function(btn, amount) {
     const text = document.getElementById('qrText');
     
     const bankId = 'mbbank'; 
-    const accountNo = '2333612345555'; // Đã cập nhật số TK MB Bank của bạn
-    const accountName = 'SAMM X MODZ'; // Bạn có thể sửa thành tên không dấu của bạn
+    const accountNo = '2333612345555'; 
+    const accountName = 'SAMM X MODZ'; 
     const memo = 'UNG HO SHOP';
     
     const qrUrl = `https://img.vietqr.io/image/${bankId}-${accountNo}-compact2.png?amount=${amount}&addInfo=${encodeURIComponent(memo)}&accountName=${encodeURIComponent(accountName)}`;
