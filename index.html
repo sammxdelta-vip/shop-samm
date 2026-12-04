@@ -194,9 +194,7 @@
     .btn-download.locked::before { background: var(--pink); }
     .btn-download.locked:hover { color: #fff; box-shadow: 0 0 20px rgba(255,0,110,.5); border-color: var(--pink); }
 
-    /* =========================================
-       MODALS (GIAO DIỆN ĐĂNG NHẬP CHẤT HƠN)
-       ========================================= */
+    /* MODALS */
     .modal { 
         display: none; position: fixed; inset: 0; background: rgba(5,5,10,0.85); backdrop-filter: blur(15px); 
         z-index: 2000; justify-content: center; align-items: center; padding: 20px; opacity: 0; transition: 0.3s; 
@@ -211,7 +209,6 @@
         transform: scale(0.9) translateY(20px); transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
         overflow: hidden;
     }
-    /* Viền phát sáng chuyển động cho bảng Đăng Nhập */
     .modal-content::before {
         content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
         background: conic-gradient(transparent, var(--purple), transparent 30%);
@@ -249,7 +246,6 @@
         margin-top: 10px; transition: 0.3s; box-shadow: 0 10px 25px rgba(157,78,221,.4); 
         position: relative; overflow: hidden; text-transform: uppercase; letter-spacing: 1px;
     }
-    /* Hiệu ứng ánh sáng lướt qua nút bấm */
     .btn-submit::after {
         content: ''; position: absolute; top: -50%; left: -50%; width: 20%; height: 200%;
         background: rgba(255,255,255,0.3); transform: rotate(45deg); transition: 0.5s; opacity: 0;
@@ -329,7 +325,7 @@
     <p>Để có trải nghiệm xem Shop tốt nhất, bạn hãy xoay ngang điện thoại của mình.</p>
 </div>
 
-<!-- NHẠC NỀN MỚI NHẤT (ẨN) -->
+<!-- NHẠC NỀN (ẨN) -->
 <audio id="bgMusic" loop>
     <source src="https://files.catbox.moe/omdok5.mp3" type="audio/mpeg">
 </audio>
@@ -359,7 +355,7 @@
     <div class="menu-item" onclick="toggleSidebar(); openDonate()">
         <span>💖</span> Ủng Hộ Shop
     </div>
-    <div class="menu-item" onclick="toggleSidebar(); window.open('https://zalo.me/g/gnzihjytkyzkwy3q4xva', '_blank')">
+    <div class="menu-item" onclick="toggleSidebar(); window.open('https://zalo.me/g/nxswceolkntwqxg8czj0', '_blank')">
         <span>💬</span> Nhóm Zalo
     </div>
 </div>
@@ -368,7 +364,7 @@
     <div class="hero">
         <h1>PREMIUM <span>MOD SHOP</span></h1>
         <p>Trải nghiệm tải Mod đỉnh cao. Tốc độ ánh sáng. Bảo mật tuyệt đối.</p>
-        <a href="https://zalo.me/g/gnzihjytkyzkwy3q4xva" target="_blank" class="zalo-vip">
+        <a href="https://zalo.me/g/nxswceolkntwqxg8czj0" target="_blank" class="zalo-vip">
             <div class="zalo-icon">Z</div> Tham Gia Cộng Đồng Zalo
         </a>
     </div>
@@ -382,7 +378,7 @@
     <div class="product-grid" id="productGrid"></div>
 </main>
 
-<!-- MODAL AUTH (GIAO DIỆN MỚI) -->
+<!-- MODAL AUTH -->
 <div class="modal" id="authModal">
     <div class="modal-content">
         <button class="close-btn" onclick="document.getElementById('authModal').classList.remove('show')">✕</button>
@@ -522,7 +518,7 @@ const headerActions = document.getElementById('headerActions');
 
 let allFiles = [], keyword = '', isRegisterMode = false, currentUser = null;
 
-// --- XỬ LÝ NHẠC NỀN MỚI ---
+// --- NHẠC NỀN ---
 const bgMusic = document.getElementById('bgMusic');
 let musicStarted = false;
 
