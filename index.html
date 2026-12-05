@@ -191,10 +191,23 @@
         box-shadow: 0 5px 15px rgba(255,183,3,.4); z-index: 2;
         font-family: 'Orbitron', sans-serif;
     }
+    .discount-badge {
+        position: absolute; top: 12px; left: 12px;
+        background: linear-gradient(135deg, var(--pink), #ff0000);
+        color: #fff; font-weight: 900; font-size: 13px; padding: 6px 12px; border-radius: 20px;
+        box-shadow: 0 5px 15px rgba(255,0,110,.5); z-index: 2;
+        font-family: 'Orbitron', sans-serif;
+        animation: pulseBadge 1.5s infinite;
+    }
+    @keyframes pulseBadge { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
     
     .card-body { padding: 20px; display: flex; flex-direction: column; flex: 1; transform: translateZ(30px); }
     .product-card h3 { font-size: 18px; color: #fff; margin-bottom: 10px; font-weight: 700; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
-    .product-card p { font-size: 13px; color: var(--muted); margin-bottom: 20px; flex: 1; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .product-card p { font-size: 13px; color: var(--muted); margin-bottom: 10px; flex: 1; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    
+    .price-block { margin-bottom: 15px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .price-original { color: var(--muted); text-decoration: line-through; font-size: 13px; }
+    .price-final { color: var(--gold); font-family: 'Orbitron'; font-size: 18px; font-weight: 900; }
     
     .btn-download { 
         width: 100%; padding: 14px; background: rgba(0,245,212,0.05); color: var(--cyan); border: 1px solid rgba(0,245,212,0.3); 
@@ -253,7 +266,7 @@
     }
     .close-btn:hover { background: rgba(255,0,110,0.2); color: var(--pink); transform: rotate(90deg); }
     
-    .modal h2 { font-family: 'Orbitron', sans-serif; text-align: center; margin-bottom: 30px; font-size: 24px; color: #fff; text-shadow: 0 0 20px rgba(157,78,221,0.5); letter-spacing: 1px; }
+    .modal h2 { font-family: 'Orbitron', sans-serif; text-align: center; margin-bottom: 20px; font-size: 22px; color: #fff; text-shadow: 0 0 20px rgba(157,78,221,0.5); letter-spacing: 1px; }
     
     .form-group { margin-bottom: 20px; position: relative; }
     .form-group label { display: block; color: var(--cyan); margin-bottom: 8px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
@@ -322,6 +335,21 @@
     .qr-text { color: #000; font-weight: 800; margin-top: 10px; font-size: 16px; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
+    /* COUNTDOWN TIMER */
+    .countdown-box {
+        display: none; text-align: center; margin: 15px 0;
+        background: linear-gradient(135deg, rgba(255,0,110,.1), rgba(255,183,3,.1));
+        border: 1px solid rgba(255,0,110,.3); border-radius: 12px; padding: 15px;
+    }
+    .countdown-label { color: var(--muted); font-size: 12px; font-weight: 700; text-transform: uppercase; margin-bottom: 8px; }
+    .countdown-timer {
+        font-family: 'Orbitron', sans-serif; font-size: 32px; font-weight: 900;
+        color: var(--pink); text-shadow: 0 0 20px rgba(255,0,110,.5);
+        animation: pulseTimer 1s infinite;
+    }
+    @keyframes pulseTimer { 0%,100% { opacity: 1; } 50% { opacity: 0.7; } }
+    .countdown-note { color: var(--gold); font-size: 12px; margin-top: 8px; font-weight: 600; }
+
     .loading { text-align: center; color: var(--cyan); padding: 60px; font-family: 'Orbitron', sans-serif; font-weight: 700; letter-spacing: 2px; animation: pulse 1.5s infinite; }
     @keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
     .empty { text-align: center; color: var(--muted); padding: 30px; font-size: 14px; }
@@ -339,12 +367,8 @@
     .payment-opt:hover { border-color: var(--gold); }
     .payment-opt.active { background: linear-gradient(135deg, var(--gold), var(--pink)); color: #000; border-color: transparent; }
 
-    /* ============================================
-       MOBILE: LUÔN HIỂN THỊ DẠNG LANDSCAPE (RỘNG)
-       Không cần xoay điện thoại
-       ============================================ */
+    /* MOBILE LANDSCAPE */
     @media (max-width: 900px) {
-        /* Header gọn hơn */
         header { padding: 10px 15px; }
         .logo { font-size: 16px; letter-spacing: 1px; }
         .menu-btn { width: 38px; height: 38px; font-size: 20px; }
@@ -352,43 +376,32 @@
         .btn-glass { padding: 6px 14px; font-size: 12px; }
         .balance-pill { font-size: 11px; padding: 5px 10px; }
         .avatar-img { width: 30px; height: 30px; }
-        
-        /* Main padding */
         main { padding: 90px 15px 40px; }
-        
-        /* Hero thu gọn */
         .hero { margin-bottom: 30px; }
         .hero h1 { font-size: 26px; margin-bottom: 10px; letter-spacing: 1px; }
         .hero p { font-size: 13px; margin-bottom: 20px; padding: 0 10px; }
         .zalo-vip { padding: 10px 20px; font-size: 13px; }
         .zalo-icon { width: 20px; height: 20px; font-size: 12px; }
-        
-        /* Tabs */
         .tabs-wrap { gap: 8px; margin-bottom: 25px; }
         .tab-main { padding: 10px 18px; font-size: 12px; }
-        
-        /* Search */
         .search-wrap { margin-bottom: 25px; }
         .search-wrap input { padding: 14px 20px 14px 45px; font-size: 14px; }
         .search-icon { left: 18px; font-size: 16px; }
-        
-        /* ===== PRODUCT GRID: LUÔN 2 CỘT NHƯ LANDSCAPE ===== */
-        .product-grid { 
-            grid-template-columns: repeat(2, 1fr) !important; 
-            gap: 12px !important; 
-        }
+        .product-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 12px !important; }
         .product-card { border-radius: 16px; }
         .img-box { height: 130px; }
         .product-card .cover { padding: 6px; }
         .card-body { padding: 12px; }
         .product-card h3 { font-size: 13px; margin-bottom: 6px; }
-        .product-card p { font-size: 11px; margin-bottom: 12px; }
+        .product-card p { font-size: 11px; margin-bottom: 8px; }
+        .price-block { margin-bottom: 10px; }
+        .price-original { font-size: 11px; }
+        .price-final { font-size: 14px; }
         .price-badge { font-size: 10px; padding: 4px 8px; top: 8px; right: 8px; }
+        .discount-badge { font-size: 10px; padding: 4px 8px; top: 8px; left: 8px; }
         .btn-download, .btn-buy { padding: 10px; font-size: 11px; border-radius: 8px; }
-        
-        /* Modal gọn hơn */
         .modal-content { padding: 25px 20px; max-width: 95%; max-height: 92vh; }
-        .modal h2 { font-size: 18px; margin-bottom: 20px; }
+        .modal h2 { font-size: 18px; margin-bottom: 15px; }
         .form-group { margin-bottom: 14px; }
         .form-group label { font-size: 11px; }
         .form-group input { padding: 12px 14px 12px 40px; font-size: 13px; }
@@ -405,28 +418,22 @@
         .info-row span:first-child { font-size: 12px; }
         .info-row span:last-child { font-size: 13px; }
         .info-row.balance-row span:last-child { font-size: 14px; }
-        
-        /* Sidebar */
         .sidebar { width: 260px; }
         .menu-item { padding: 14px 16px; font-size: 14px; margin-bottom: 8px; }
         .sidebar-header h2 { font-size: 16px; }
-        
-        /* Purchase */
         .purchase-info { padding: 12px; }
         .purchase-info h4 { font-size: 13px; }
         .purchase-info p { font-size: 12px; }
         .purchase-info .price-big { font-size: 18px; }
         .payment-options { gap: 8px; }
         .payment-opt { padding: 10px; font-size: 12px; }
-        
-        /* History */
         .history-item { padding: 10px 12px; }
         .history-item h4 { font-size: 12px; }
         .history-item small { font-size: 10px; }
         .btn-redownload { font-size: 10px; padding: 5px 10px; }
+        .countdown-timer { font-size: 26px; }
     }
 
-    /* Mobile rất nhỏ: vẫn 2 cột nhưng tối ưu thêm */
     @media (max-width: 400px) {
         .product-grid { gap: 8px !important; }
         .img-box { height: 110px; }
@@ -434,7 +441,7 @@
         .product-card h3 { font-size: 12px; }
         .product-card p { font-size: 10px; }
         .btn-download, .btn-buy { padding: 8px; font-size: 10px; }
-        .price-badge { font-size: 9px; padding: 3px 6px; }
+        .price-badge, .discount-badge { font-size: 9px; padding: 3px 6px; }
     }
 </style>
 </head>
@@ -458,7 +465,6 @@
         <h2>MENU VIP</h2>
         <div class="close-sidebar" onclick="toggleSidebar()">✕</div>
     </div>
-    
     <div class="menu-item" onclick="toggleSidebar(); switchMainTab('mod'); window.scrollTo({top:0, behavior:'smooth'})">
         <span>🏠</span> Trang Chủ (Mod Free)
     </div>
@@ -598,7 +604,7 @@
 <!-- DEPOSIT MODAL -->
 <div class="modal" id="depositModal">
     <div class="modal-content">
-        <button class="close-btn" onclick="document.getElementById('depositModal').classList.remove('show')">✕</button>
+        <button class="close-btn" onclick="closeDeposit()">✕</button>
         <h2>💰 NẠP TIỀN VÀO VÍ</h2>
         <p style="text-align:center; font-size:13px; color:var(--muted); margin-bottom:20px;">Chọn mệnh giá để nhận mã QR nạp tiền</p>
         <div class="amount-grid">
@@ -609,12 +615,19 @@
             <button class="amount-btn" onclick="selectDepositAmount(this, '200000')">200.000đ</button>
             <button class="amount-btn" onclick="selectDepositAmount(this, '500000')">500.000đ</button>
         </div>
+        
+        <div class="countdown-box" id="countdownBox">
+            <div class="countdown-label">⏱ Thời gian quét mã còn lại</div>
+            <div class="countdown-timer" id="countdownTimer">04:00</div>
+            <div class="countdown-note">⚠️ Vui lòng quét và chuyển khoản trong thời gian này!</div>
+        </div>
+        
         <div class="qr-box" id="depositQrBox">
             <img id="depositQrImage" src="" alt="QR Code">
             <div class="qr-text" id="depositQrText">Quét mã để nạp tiền</div>
         </div>
-        <p style="color:var(--gold); font-size:12px; text-align:center; margin-top:15px; line-height:1.5;">⚠️ Sau khi chuyển khoản, nhắn Zalo để được cộng tiền vào ví!</p>
-        <a href="https://zalo.me/g/nxswceolkntwqxg8czj0" target="_blank" class="btn-submit" style="display:block; text-align:center; text-decoration:none; background: linear-gradient(135deg, #0068ff, #00ccff); margin-top:15px;">💬 Liên Hệ Zalo Xác Nhận</a>
+        <p style="color:var(--gold); font-size:12px; text-align:center; margin-top:15px; line-height:1.5;">⚠️ Sau khi chuyển khoản, đợi Admin xác nhận (1-2 phút). Tiền sẽ tự động cộng vào ví!</p>
+        <a href="https://zalo.me/g/nxswceolkntwqxg8czj0" target="_blank" class="btn-submit" style="display:block; text-align:center; text-decoration:none; background: linear-gradient(135deg, #0068ff, #00ccff); margin-top:15px;">💬 Liên Hệ Zalo Nếu Chưa Nhận Được</a>
     </div>
 </div>
 
@@ -648,7 +661,7 @@
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getFirestore, collection, onSnapshot, query, orderBy, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getFirestore, collection, onSnapshot, query, orderBy, doc, getDoc, setDoc, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCP_TyPJThn-JIEK7wIYoPhwlCDsBXVG3A",
@@ -663,12 +676,15 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const modsCol = collection(db, 'files');
 const storeCol = collection(db, 'store');
+const depositsCol = collection(db, 'deposits');
 const grid = document.getElementById('productGrid');
 const loading = document.getElementById('loading');
 const searchInput = document.getElementById('searchInput');
 const headerActions = document.getElementById('headerActions');
 
 let allMods = [], allStore = [], keyword = '', isRegisterMode = false, currentUser = null, currentTab = 'mod', currentBalance = 0;
+let countdownInterval = null;
+let currentDepositAmount = 0;
 
 // NHẠC NỀN
 const bgMusic = document.getElementById('bgMusic');
@@ -703,6 +719,31 @@ async function loadSession() {
     }
     renderHeader();
     render(); 
+}
+
+// Lắng nghe thay đổi balance realtime
+function listenBalance() {
+    if (!currentUser) return;
+    onSnapshot(doc(db, "users", currentUser.email), (docSnap) => {
+        if (docSnap.exists()) {
+            const newBalance = docSnap.data().balance || 0;
+            if (newBalance > currentBalance) {
+                // Có tiền mới được cộng → thông báo
+                const added = newBalance - currentBalance;
+                currentBalance = newBalance;
+                renderHeader();
+                showDepositSuccess(added);
+            } else {
+                currentBalance = newBalance;
+                renderHeader();
+            }
+        }
+    });
+}
+
+function showDepositSuccess(amount) {
+    const msg = `✅ NẠP TIỀN THÀNH CÔNG!\n\n💰 Số tiền: +${amount.toLocaleString('vi-VN')}đ\n💳 Số dư mới: ${currentBalance.toLocaleString('vi-VN')}đ\n\nCảm ơn bạn đã ủng hộ SAMM X MODZ! 🎉`;
+    setTimeout(() => alert(msg), 300);
 }
 
 function renderHeader() {
@@ -806,12 +847,14 @@ window.handleAuth = async function() {
         localStorage.setItem('sammx_user', JSON.stringify(currentUser));
         document.getElementById('authModal').classList.remove('show');
         renderHeader(); render();
+        listenBalance();
         setTimeout(() => {
             alert(`Chào mừng ${currentUser.username} đến với SAMM X MODZ!\n\n- Shop chuyên cung cấp Mod Game VIP.\n- Ví hiện tại: ${currentBalance.toLocaleString('vi-VN')}đ\n- Hỗ trợ 24/7 qua Zalo.`);
         }, 500);
     }
 }
 
+// DONATE
 window.openDonate = function() {
     document.getElementById('donateModal').classList.add('show');
     document.getElementById('donateQrBox').style.display = 'none';
@@ -830,6 +873,7 @@ window.selectDonateAmount = function(btn, amount) {
     qrBox.style.display = 'block';
 }
 
+// DEPOSIT
 window.openDeposit = function() {
     if (!currentUser) {
         alert('Vui lòng đăng nhập để nạp tiền!');
@@ -838,22 +882,75 @@ window.openDeposit = function() {
     }
     document.getElementById('depositModal').classList.add('show');
     document.getElementById('depositQrBox').style.display = 'none';
+    document.getElementById('countdownBox').style.display = 'none';
     document.querySelectorAll('#depositModal .amount-btn').forEach(b => b.classList.remove('active'));
+    if (countdownInterval) { clearInterval(countdownInterval); countdownInterval = null; }
 }
 
-window.selectDepositAmount = function(btn, amount) {
+window.closeDeposit = function() {
+    document.getElementById('depositModal').classList.remove('show');
+    if (countdownInterval) { clearInterval(countdownInterval); countdownInterval = null; }
+}
+
+window.selectDepositAmount = async function(btn, amount) {
     document.querySelectorAll('#depositModal .amount-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
+    
+    currentDepositAmount = parseInt(amount);
+    
     const qrBox = document.getElementById('depositQrBox');
     const img = document.getElementById('depositQrImage');
     const text = document.getElementById('depositQrText');
-    const memo = 'NAP ' + (currentUser ? currentUser.email.split('@')[0] : 'VIP');
+    const countdownBox = document.getElementById('countdownBox');
+    const countdownTimer = document.getElementById('countdownTimer');
+    
+    const memo = 'NAP ' + currentUser.email.split('@')[0] + ' ' + Date.now().toString().slice(-4);
     const qrUrl = `https://img.vietqr.io/image/mbbank-2333612345555-compact2.png?amount=${amount}&addInfo=${encodeURIComponent(memo)}&accountName=${encodeURIComponent('SAMM X MODZ')}`;
     img.src = qrUrl;
-    text.textContent = `Quét mã để nạp ${parseInt(amount).toLocaleString('vi-VN')}đ`;
+    text.textContent = `Quét mã để nạp ${currentDepositAmount.toLocaleString('vi-VN')}đ`;
     qrBox.style.display = 'block';
+    countdownBox.style.display = 'block';
+    
+    // Đếm ngược 4 phút
+    if (countdownInterval) clearInterval(countdownInterval);
+    let timeLeft = 4 * 60; // 240 giây
+    countdownTimer.textContent = '04:00';
+    
+    countdownInterval = setInterval(() => {
+        timeLeft--;
+        const m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+        const s = (timeLeft % 60).toString().padStart(2, '0');
+        countdownTimer.textContent = `${m}:${s}`;
+        
+        if (timeLeft <= 0) {
+            clearInterval(countdownInterval);
+            countdownInterval = null;
+            countdownTimer.textContent = '00:00';
+            countdownTimer.style.color = '#ff4444';
+            countdownBox.style.background = 'rgba(255,68,68,.15)';
+            countdownBox.style.borderColor = 'rgba(255,68,68,.5)';
+            alert('⏰ Hết thời gian quét mã!\n\nNếu bạn đã chuyển khoản, vui lòng liên hệ Zalo để được xác nhận.');
+        }
+    }, 1000);
+    
+    // Tạo record deposit để Admin thấy
+    try {
+        await addDoc(depositsCol, {
+            email: currentUser.email,
+            username: currentUser.username,
+            amount: currentDepositAmount,
+            memo: memo,
+            status: 'pending',
+            createdAt: serverTimestamp(),
+            date: new Date().toLocaleString('vi-VN'),
+            timestamp: Date.now()
+        });
+    } catch (e) {
+        console.error('Lỗi tạo deposit:', e);
+    }
 }
 
+// MAIL
 let currentMailData = { history: [], notifications: [] };
 
 window.openMail = async function() {
@@ -891,6 +988,7 @@ window.switchMailTab = function(tabName, btn) {
     }
 }
 
+// DOWNLOAD
 window.downloadFile = async function(id) {
     if (!currentUser) {
         alert('Vui lòng đăng nhập để tải file!');
@@ -911,6 +1009,7 @@ window.downloadFile = async function(id) {
     }
 }
 
+// PURCHASE
 window.buyProduct = function(id) {
     if (!currentUser) {
         alert('Vui lòng đăng nhập để mua hàng!');
@@ -920,15 +1019,24 @@ window.buyProduct = function(id) {
     const product = allStore.find(f => f.id === id);
     if (!product) return;
     
-    const priceFormatted = parseInt(product.price).toLocaleString('vi-VN');
+    const originalPrice = parseInt(product.price);
+    const discount = parseInt(product.discount || 0);
+    const finalPrice = discount > 0 ? Math.round(originalPrice * (100 - discount) / 100) : originalPrice;
+    
+    const priceFormatted = originalPrice.toLocaleString('vi-VN');
+    const finalFormatted = finalPrice.toLocaleString('vi-VN');
     const content = document.getElementById('purchaseContent');
-    const canBuyWithBalance = currentBalance >= parseInt(product.price);
+    const canBuyWithBalance = currentBalance >= finalPrice;
     
     content.innerHTML = `
         <div class="purchase-info">
             <h4>📦 ${product.title}</h4>
             <p>${product.desc || 'Không có mô tả'}</p>
-            <div class="price-big">${priceFormatted}đ</div>
+            ${discount > 0 ? `
+                <p style="text-align:center; color:var(--muted); text-decoration:line-through; font-size:14px; margin-top:5px;">Giá gốc: ${priceFormatted}đ</p>
+                <p style="text-align:center; color:var(--pink); font-weight:800; font-size:13px;">🎉 Giảm ${discount}%</p>
+            ` : ''}
+            <div class="price-big">${finalFormatted}đ</div>
             <p style="text-align:center; font-size:13px; color:${canBuyWithBalance ? 'var(--green)' : 'var(--pink)'};">
                 💰 Số dư ví: <b>${currentBalance.toLocaleString('vi-VN')}đ</b>
             </p>
@@ -948,10 +1056,9 @@ window.buyProduct = function(id) {
         </div>
         <div id="qrPaymentBox">
             <div style="text-align:center; background:#fff; padding:15px; border-radius:12px; margin:15px 0;">
-                <img src="https://img.vietqr.io/image/mbbank-2333612345555-compact2.png?amount=${product.price}&addInfo=${encodeURIComponent('MUA ' + product.title)}&accountName=${encodeURIComponent('SAMM X MODZ')}" style="width:100%; max-width:240px; border-radius:8px;">
-                <p style="color:#000; font-weight:800; margin-top:10px;">Quét mã để thanh toán ${priceFormatted}đ</p>
+                <img src="https://img.vietqr.io/image/mbbank-2333612345555-compact2.png?amount=${finalPrice}&addInfo=${encodeURIComponent('MUA ' + product.title)}&accountName=${encodeURIComponent('SAMM X MODZ')}" style="width:100%; max-width:240px; border-radius:8px;">
+                <p style="color:#000; font-weight:800; margin-top:10px;">Quét mã để thanh toán ${finalFormatted}đ</p>
             </div>
-            <p style="color:var(--gold); font-size:12px; text-align:center; margin-bottom:15px;">⚠️ Sau khi chuyển khoản, nhắn Zalo để nhận file!</p>
         </div>
         <a href="https://zalo.me/g/nxswceolkntwqxg8czj0" target="_blank" class="btn-submit" style="display:block; text-align:center; text-decoration:none; background: linear-gradient(135deg, #0068ff, #00ccff);">💬 Liên Hệ Zalo Nhận File</a>
     `;
@@ -961,20 +1068,23 @@ window.buyProduct = function(id) {
 window.payWithBalance = async function(id) {
     const product = allStore.find(f => f.id === id);
     if (!product) return;
-    const price = parseInt(product.price);
-    if (currentBalance < price) return alert('Số dư không đủ!');
-    if (!confirm(`Xác nhận thanh toán ${price.toLocaleString('vi-VN')}đ từ ví?`)) return;
+    const originalPrice = parseInt(product.price);
+    const discount = parseInt(product.discount || 0);
+    const finalPrice = discount > 0 ? Math.round(originalPrice * (100 - discount) / 100) : originalPrice;
+    
+    if (currentBalance < finalPrice) return alert('Số dư không đủ!');
+    if (!confirm(`Xác nhận thanh toán ${finalPrice.toLocaleString('vi-VN')}đ từ ví?`)) return;
     
     try {
         const docRef = doc(db, "users", currentUser.email);
         const docSnap = await getDoc(docRef);
         if (docSnap.exists()) {
             const userData = docSnap.data();
-            const newBalance = (userData.balance || 0) - price;
+            const newBalance = (userData.balance || 0) - finalPrice;
             const purchased = userData.purchased || [];
             purchased.push({ 
                 id: product.id, title: product.title, link: product.link, 
-                price: price, date: new Date().toLocaleString('vi-VN') 
+                price: finalPrice, date: new Date().toLocaleString('vi-VN') 
             });
             await setDoc(docRef, { ...userData, balance: newBalance, purchased: purchased }, { merge: true });
             currentBalance = newBalance;
@@ -1057,15 +1167,23 @@ function render() {
                 </div>
             `;
         } else {
-            const priceFormatted = parseInt(f.price || 0).toLocaleString('vi-VN');
+            const originalPrice = parseInt(f.price || 0);
+            const discount = parseInt(f.discount || 0);
+            const finalPrice = discount > 0 ? Math.round(originalPrice * (100 - discount) / 100) : originalPrice;
+            
             card.innerHTML = `
                 <div class="img-box" onclick="expandImage('${f.image}')">
-                    <div class="price-badge">${priceFormatted}đ</div>
+                    ${discount > 0 ? `<div class="discount-badge">-${discount}%</div>` : ''}
+                    <div class="price-badge">${finalPrice.toLocaleString('vi-VN')}đ</div>
                     <img class="cover" src="${f.image}" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22280%22 height=%22220%22><rect fill=%22%23000%22 width=%22280%22 height=%22220%22/><text x=%22140%22 y=%22120%22 fill=%22%23555%22 font-size=%2214%22 text-anchor=%22middle%22>No Image</text></svg>'">
                 </div>
                 <div class="card-body">
                     <h3>${f.title}</h3>
                     <p>${f.desc || 'Không có mô tả.'}</p>
+                    <div class="price-block">
+                        ${discount > 0 ? `<span class="price-original">${originalPrice.toLocaleString('vi-VN')}đ</span>` : ''}
+                        <span class="price-final">${finalPrice.toLocaleString('vi-VN')}đ</span>
+                    </div>
                     <button class="btn-buy" onclick="buyProduct('${f.id}')">🛒 MUA NGAY</button>
                 </div>
             `;
