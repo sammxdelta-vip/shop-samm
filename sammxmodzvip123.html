@@ -115,9 +115,7 @@ textarea { resize: vertical; min-height: 70px; }
     font-size: 16px;
 }
 .btn-primary:hover { box-shadow: 0 0 25px rgba(255,0,102,.7); transform: translateY(-2px); }
-.btn-primary.store {
-    background: linear-gradient(90deg, var(--gold), var(--pink));
-}
+.btn-primary.store { background: linear-gradient(90deg, var(--gold), var(--pink)); }
 .btn-primary.store:hover { box-shadow: 0 0 25px rgba(255,183,3,.7); }
 .btn-del {
     background: transparent; border: 1px solid #ff4444; color: #ff4444;
@@ -160,11 +158,19 @@ textarea { resize: vertical; min-height: 70px; }
 }
 
 @media(max-width: 600px) {
+    header { padding: 12px 15px; }
+    .logo { font-size: 15px; letter-spacing: 1px; }
+    header .badge { font-size: 10px; padding: 3px 8px; margin-left: 6px; }
+    header a { font-size: 12px; padding: 5px 12px; }
+    main { padding: 20px 12px; }
     .file-card { flex-direction: column; }
     .file-card .thumb { width: 100%; height: 180px; }
     .file-card .actions { flex-direction: row; width: 100%; }
     .file-card .actions button { flex: 1; }
     .tabs-admin { flex-direction: column; }
+    .tab-admin { font-size: 13px; padding: 12px; }
+    .panel { padding: 20px 15px; }
+    .panel h2 { font-size: 17px; }
 }
 </style>
 </head>
@@ -181,76 +187,54 @@ textarea { resize: vertical; min-height: 70px; }
 <main>
     <div class="secure-notice">🔒 Trang này chỉ dành cho Admin. Không chia sẻ link cho người khác!</div>
 
-    <!-- TABS -->
     <div class="tabs-admin">
-        <button class="tab-admin active" id="tabModAdmin" onclick="switchAdminTab('mod')">
-            🎁 FILE MOD (Miễn Phí)
-        </button>
-        <button class="tab-admin store" id="tabStoreAdmin" onclick="switchAdminTab('store')">
-            🛒 CỬA HÀNG VIP (Có Giá)
-        </button>
+        <button class="tab-admin active" id="tabModAdmin" onclick="switchAdminTab('mod')">🎁 FILE MOD</button>
+        <button class="tab-admin store" id="tabStoreAdmin" onclick="switchAdminTab('store')">🛒 CỬA HÀNG VIP</button>
     </div>
 
-    <!-- PANEL MOD FREE -->
     <div class="panel active" id="panelMod">
-        <h2>📦 Đăng FILE Mod Mới - SAMM X MODZ</h2>
-
+        <h2>📦 Đăng FILE Mod Mới</h2>
         <label>Tên File / Tên Mod</label>
         <input type="text" id="modTitle" placeholder="VD: Mod Menu GTA San...">
-
-        <label>Link File (Google Drive, MediaFire, v.v...)</label>
+        <label>Link File</label>
         <input type="url" id="modLink" placeholder="https://drive.google.com/...">
-
-        <label>Ảnh Bìa (chọn từ thư viện hoặc dán link HTTPS)</label>
+        <label>Ảnh Bìa</label>
         <div class="file-input-row">
             <label for="modUpload">🖼 Chọn từ thư viện</label>
             <input type="file" id="modUpload" accept="image/*" style="display:none;">
         </div>
         <input type="url" id="modImageUrl" placeholder="Hoặc dán link ảnh HTTPS..." style="margin-top:10px;">
-
         <div class="img-preview" id="modPreview">Chưa có ảnh</div>
-
-        <label>Mô Tả Ngắn (tùy chọn)</label>
-        <textarea id="modDesc" placeholder="Mô tả ngắn về mod..."></textarea>
-
-        <button class="btn btn-primary" id="addModBtn">🚀 Đăng Mod Lên Shop</button>
+        <label>Mô Tả Ngắn</label>
+        <textarea id="modDesc" placeholder="Mô tả ngắn..."></textarea>
+        <button class="btn btn-primary" id="addModBtn">🚀 Đăng Mod</button>
     </div>
 
-    <!-- PANEL STORE -->
     <div class="panel store-panel" id="panelStore">
-        <h2>🛒 Đăng Sản Phẩm Lên Cửa Hàng VIP</h2>
-
+        <h2>🛒 Đăng Sản Phẩm Cửa Hàng VIP</h2>
         <label>Tên Sản Phẩm</label>
         <input type="text" id="storeTitle" placeholder="VD: Mod Menu VIP 2025...">
-
         <label>Giá Bán (VNĐ)</label>
         <input type="number" id="storePrice" placeholder="VD: 50000" min="0">
-
-        <label>Link File (sẽ gửi cho khách sau khi thanh toán)</label>
+        <label>Link File</label>
         <input type="url" id="storeLink" placeholder="https://drive.google.com/...">
-
-        <label>Ảnh Sản Phẩm (chọn từ thư viện hoặc dán link HTTPS)</label>
+        <label>Ảnh Sản Phẩm</label>
         <div class="file-input-row">
             <label for="storeUpload">🖼 Chọn từ thư viện</label>
             <input type="file" id="storeUpload" accept="image/*" style="display:none;">
         </div>
         <input type="url" id="storeImageUrl" placeholder="Hoặc dán link ảnh HTTPS..." style="margin-top:10px;">
-
         <div class="img-preview" id="storePreview">Chưa có ảnh</div>
-
-        <label>Mô Tả Sản Phẩm (tùy chọn)</label>
-        <textarea id="storeDesc" placeholder="Mô tả chi tiết sản phẩm..."></textarea>
-
+        <label>Mô Tả Sản Phẩm</label>
+        <textarea id="storeDesc" placeholder="Mô tả chi tiết..."></textarea>
         <button class="btn btn-primary store" id="addStoreBtn">🚀 Đăng Lên Cửa Hàng</button>
     </div>
 
-    <!-- DANH SÁCH MOD -->
     <div class="panel active" id="listModPanel">
         <h2>📁 File Mod Đã Đăng (<span id="modCount">0</span>)</h2>
         <div class="file-list" id="modList"></div>
     </div>
 
-    <!-- DANH SÁCH STORE -->
     <div class="panel" id="listStorePanel">
         <h2>📁 Sản Phẩm Cửa Hàng (<span id="storeCount">0</span>)</h2>
         <div class="file-list" id="storeList"></div>
@@ -291,7 +275,6 @@ function escapeHtml(s) {
     return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
-// SWITCH TAB
 window.switchAdminTab = function(tab) {
     currentTab = tab;
     document.getElementById('tabModAdmin').classList.toggle('active', tab === 'mod');
@@ -302,7 +285,6 @@ window.switchAdminTab = function(tab) {
     document.getElementById('listStorePanel').classList.toggle('active', tab === 'store');
 }
 
-// UPLOAD ẢNH - MOD
 document.getElementById('modUpload').addEventListener('change', (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -327,7 +309,6 @@ document.getElementById('modImageUrl').addEventListener('input', () => {
     document.getElementById('modPreview').innerHTML = `<img src="${url}" onerror="this.parentElement.innerHTML='❌ Lỗi ảnh'">`;
 });
 
-// UPLOAD ẢNH - STORE
 document.getElementById('storeUpload').addEventListener('change', (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -352,12 +333,10 @@ document.getElementById('storeImageUrl').addEventListener('input', () => {
     document.getElementById('storePreview').innerHTML = `<img src="${url}" onerror="this.parentElement.innerHTML='❌ Lỗi ảnh'">`;
 });
 
-// ADD MOD
 document.getElementById('addModBtn').addEventListener('click', async () => {
     const title = document.getElementById('modTitle').value.trim();
     const link = document.getElementById('modLink').value.trim();
     const desc = document.getElementById('modDesc').value.trim();
-
     if (!title) return showToast('Nhập tên mod!', true);
     if (!link) return showToast('Nhập link file!', true);
     if (!link.startsWith('https://')) return showToast('Link phải https://', true);
@@ -382,13 +361,11 @@ document.getElementById('addModBtn').addEventListener('click', async () => {
     }
 });
 
-// ADD STORE
 document.getElementById('addStoreBtn').addEventListener('click', async () => {
     const title = document.getElementById('storeTitle').value.trim();
     const price = document.getElementById('storePrice').value.trim();
     const link = document.getElementById('storeLink').value.trim();
     const desc = document.getElementById('storeDesc').value.trim();
-
     if (!title) return showToast('Nhập tên sản phẩm!', true);
     if (!price || isNaN(price) || parseInt(price) <= 0) return showToast('Giá phải > 0!', true);
     if (!link) return showToast('Nhập link file!', true);
@@ -409,13 +386,12 @@ document.getElementById('addStoreBtn').addEventListener('click', async () => {
         document.getElementById('storeUpload').value = '';
         storeImageData = '';
         document.getElementById('storePreview').innerHTML = 'Chưa có ảnh';
-        showToast('✅ Đã đăng sản phẩm lên cửa hàng!');
+        showToast('✅ Đã đăng sản phẩm!');
     } catch (err) {
         showToast('❌ Lỗi: ' + err.message, true);
     }
 });
 
-// RENDER MOD LIST
 onSnapshot(query(modsCol, orderBy('createdAt', 'desc')), (snap) => {
     const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     document.getElementById('modCount').textContent = list.length;
@@ -439,7 +415,6 @@ onSnapshot(query(modsCol, orderBy('createdAt', 'desc')), (snap) => {
     `).join('');
 });
 
-// RENDER STORE LIST
 onSnapshot(query(storeCol, orderBy('createdAt', 'desc')), (snap) => {
     const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     document.getElementById('storeCount').textContent = list.length;
@@ -463,7 +438,6 @@ onSnapshot(query(storeCol, orderBy('createdAt', 'desc')), (snap) => {
     `).join('');
 });
 
-// DELETE
 window.deleteItem = async function(colName, id) {
     if (!confirm('Xóa sản phẩm này?')) return;
     try {
